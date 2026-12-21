@@ -10,4 +10,5 @@
 /poky/
 /venv/
 /meta-custom/recipes-fpga/fpga-bitstream/files/*.rbf
+/meta-clang/
 

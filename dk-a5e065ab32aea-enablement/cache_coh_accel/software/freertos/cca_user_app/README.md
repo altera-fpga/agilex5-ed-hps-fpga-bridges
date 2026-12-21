@@ -133,7 +133,7 @@ Note: to build directly without make, run
 quartus_pgm -m jtag -c 1 -o "pvi;cca_user_app.hps.jic@2"
 ```
 
-(Refer to the [Quartus Programmer Guide](https://docs.altera.com/r/docs/683039/25.3.1/quartus-prime-pro-edition-user-guide-programmer/scripting-support?tocId=hENJN1rgd6fRQEkgsuUfGQ) for more details on quartus_pgm options)
+(Refer to the [Quartus Programmer Guide](https://docs.altera.com/r/docs/683039/current) for more details on quartus_pgm options)
 
 4. Power-cycle the FPGA board.
 5. Program output can be viewed through a serial terminal.

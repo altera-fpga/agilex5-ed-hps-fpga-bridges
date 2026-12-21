@@ -15,7 +15,7 @@
 #include "fabric_dmac.h"
 
 #define ELEMENT_SIZE sizeof(uint64_t)
-#define BLOCK_SIZE (OCM_SIZE / ELEMENT_SIZE)
+#define BLOCK_SIZE (F2X_OCM_SIZE / ELEMENT_SIZE)
 
 // DMA transaction done semaphore
 osal_semaphore_def_t f2h_read_done_sem_mem;
@@ -27,14 +27,14 @@ void f2h_read_task(uint32_t transaction_seconds)
     /* Prepare data buffers */
     //////////////////////////
 
-    volatile uint64_t *sdram_buf = aligned_alloc(4096, NUM_BLOCKS * BLOCK_SIZE * ELEMENT_SIZE);
+    volatile uint64_t *sdram_buf = aligned_alloc(4096, F2X_NUM_BLOCKS * BLOCK_SIZE * ELEMENT_SIZE);
     if (sdram_buf == NULL) {
         ERROR("Allocating SDRAM buffer failed");
         vTaskDelay(pdMS_TO_TICKS(5));
         return;
     }
 
-    for (size_t i = 0; i < NUM_BLOCKS * BLOCK_SIZE; i++) {
+    for (size_t i = 0; i < F2X_NUM_BLOCKS * BLOCK_SIZE; i++) {
         sdram_buf[i] = (uint64_t)(rand()) << 32 | (uint64_t)(rand());
     }
 
@@ -48,17 +48,17 @@ void f2h_read_task(uint32_t transaction_seconds)
     volatile msgdma_descriptor_t *read_descriptors =
         (msgdma_descriptor_t *)(uintptr_t)(F2H_DMAC_READ_DESCRIPTOR_OCM_ADDR);
 
-    for (size_t i = 0; i < NUM_BLOCKS + 1; i++) {
+    for (size_t i = 0; i < F2X_NUM_BLOCKS + 1; i++) {
         read_descriptors[i].src_addr = (uint32_t)(uintptr_t)(&sdram_buf[i * BLOCK_SIZE]);
         read_descriptors[i].dest_addr = (uint32_t)(uintptr_t)(OCM_C_ADDR);
         read_descriptors[i].length = BLOCK_SIZE * ELEMENT_SIZE;
         read_descriptors[i].next_desc_ptr = (uint32_t)(uintptr_t)(&read_descriptors[i + 1]);
         read_descriptors[i].control = DESC_CTRL_OWNED_BY_HARDWARE_MSK | DESC_CTRL_EARLY_DONE_ENABLE_MSK;
-        if (i == NUM_BLOCKS - 1) {
+        if (i == F2X_NUM_BLOCKS - 1) {
             read_descriptors[i].control = DESC_CTRL_OWNED_BY_HARDWARE_MSK | DESC_CTRL_IRQ_ENABLE_MSK |
                                           DESC_CTRL_WAIT_FOR_WRITE_RESP_MSK;
         }
-        if (i == NUM_BLOCKS) {
+        if (i == F2X_NUM_BLOCKS) {
             read_descriptors[i].src_addr = 0;
             read_descriptors[i].dest_addr = 0;
             read_descriptors[i].length = 0;
@@ -146,7 +146,7 @@ void f2h_read_task(uint32_t transaction_seconds)
 
     // Calculate and print transfer statistics for read operation
     elapsed_time = (double)(transfer_end - transfer_start) / (double)counter_freq;
-    total_data_transferred = (NUM_BLOCKS * BLOCK_SIZE * ELEMENT_SIZE) * num_iterations / ONE_MIL_BYTES;
+    total_data_transferred = (F2X_NUM_BLOCKS * BLOCK_SIZE * ELEMENT_SIZE) * num_iterations / ONE_MIL_BYTES;
     PRINT("Total data transferred in a %u-second F2H read operation: %lu MB -- Average transfer bandwidth is: %f MB/s",
           transaction_seconds, total_data_transferred, (total_data_transferred / elapsed_time));
     vTaskDelay(pdMS_TO_TICKS(5));

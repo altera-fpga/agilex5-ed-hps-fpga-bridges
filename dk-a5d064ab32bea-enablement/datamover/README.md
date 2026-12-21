@@ -1,18 +1,18 @@
-# Data Mover Example Design for Agilex 5 FPGA D-Series 064B Premium Development Kit
+# Data Mover Example Design for Agilex 5 FPGA D-Series 064A Premium Dev Kit
 
-Data Mover Example Design for Agilex 5 FPGA D-Series 064B Premium Development Kit with Out of Box Experience (OOBE) daughter card, which is also known as HPS Enablement Expansion Board.
+Data Mover Example Design for Agilex 5 FPGA D-Series 064A Premium Dev Kit with Out of Box Experience (OOBE) daughter card, which is also known as HPS Enablement Expansion Board.
 
 ## Description
 
-The Data Mover design example is based on the Baseline Hardware Reference Design for Agilex 5 FPGA D-Series 064B Premium Development Kit with Out of Box Experience (OOBE) daughter card. It showcases data transactions among FPGA fabric, HPS, and external memory. This embedded system incorporates all data channels between the FPGA fabric and the HPS (F2H, F2SDRAM, H2F, and LWH2F) and uses a software benchmark program to highlight performance metrics for different data flows.
+The Data Mover design example is based on the Baseline Hardware Reference Design for Agilex 5 FPGA D-Series 064A Premium Dev Kit with Out of Box Experience (OOBE) daughter card. It showcases data transactions among FPGA fabric, HPS, and external memory. This embedded system incorporates all data channels between the FPGA fabric and the HPS (F2H, F2SDRAM, H2F, and LWH2F) and uses a software benchmark program to highlight performance metrics for different data flows.
 
 The design uses HPS First configuration mode and boots from Arm Cortex-A55 core processor.
 
 ## Project Details
 
 - **Family**: Agilex 5 D-Series
-- **Quartus Version**: 26.3
-- **Development Kit**: Agilex 5 FPGA D-Series 064B Premium Development Kit DK-A5D064AB32BEA
+- **Quartus Version**: 26.3.1
+- **Development Kit**: Agilex 5 FPGA D-Series 064A Premium Dev Kit DK-A5D064AB32BEA
 - **Device Part**: A5DD064AB32BE1V
 - **Category**: HPS
 - **Source**: Quartus Prime Pro
@@ -22,8 +22,8 @@ The design uses HPS First configuration mode and boots from Arm Cortex-A55 core 
 
 ## Documentations
 
-- **Title**: Data Mover Documentation for the Agilex 5 D-Series Premium Development Kit
-**URL**: https://altera-fpga.github.io/latest/embedded-designs/agilex-5/e-series/premium-065a/data-mover/ug-data-mover-agx5e-premium-065a/
+- **Title**: Data Mover Documentation for the Agilex 5 D-Series Premium Dev Kit
+- **URL**: https://altera-fpga.github.io/latest/embedded-designs/agilex-5/e-series/premium-065a/data-mover/ug-data-mover-agx5e-premium-065a/
 ## Software projects
 
 | Project | Description |
@@ -55,8 +55,6 @@ Each of the four OCMs in the FPGA fabric serves as the endpoint for H2F (OCM A),
 ## Performance Monitor IP
 
 A PMON IP is integrated into a fabric-HPS data bridge interface as a pass-through connection to monitor the performance metrics of data flow between FPGA fabric and memory. This design example instantiates 4 PMON modules – one for each fabric-HPS data bridge – and focuses on read/write efficiencies, read/write latencies, and throughput for each data bridge. During data collection, outputs are transferred over to the remote System Console on user’s host machine via JTAG connection.
-
-The sample PMON script in pmon/datamover_pmon.tcl captures "Basic Efficiency", which set metrics for Read efficiency, Write efficiency, and Average Data transactions per cycle of the AXI4 Interface. A different metric can be configured by changing "pmon_set_all basic_eff". Different metrics and their descriptions are available here: https://docs.altera.com/r/docs/817760/25.1.1/performance-monitor-fpga-ip-user-guide-agilextm-3-agilextm-5-and-agilextm-7-fpgas/performance-monitor-pmon-library-functions
 
 # Hardware build
 

@@ -6,7 +6,7 @@
  * Matched by driver compatible = "altr,cache-coh-accel-1.0".
  *
  * HARDWARE OVERVIEW:
- *   The CCA subsystem (cache_coh_accel_subsys.qsys) exposes six MMIO regions:
+ *   The CCA subsystem (cca_subsys.qsys) exposes six MMIO regions:
  *
  *     reg-name           Size   Description
  *     -----------------  -----  ------------------------------------------

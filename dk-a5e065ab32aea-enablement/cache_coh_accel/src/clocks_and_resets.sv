@@ -20,16 +20,28 @@ module clocks_and_resets (
     input  wire fpga_reset_n,
     // HPS to FPGA reset signal
     input  wire h2f_reset_in,
-    // System clock from PLL
-    output wire system_clock,
-    // Synchronized system reset signal
-    output wire system_reset_n
+    // FPGA to HPS clock from PLL
+    output wire f2h_clock,
+    // Synchronized FPGA to HPS reset signal
+    output wire f2h_reset_n,
+    // FPGA to LWH2F clock from PLL
+    output wire lwh2f_clock,
+    // Synchronized FPGA to LWH2F reset signal
+    output wire lwh2f_reset_n,
+    // 100 MHz clock from PLL
+    output wire clock_100,
+    // Synchronized 100 MHz reset signal
+    output wire reset_100_n
 );
 
     // Clock and Reset
+    wire pll_clk_f2h;
+    wire pll_clk_lwh2f;
     wire pll_clk_100;
     wire system_reset;
-    assign system_clock = pll_clk_100;
+    assign f2h_clock = pll_clk_f2h;
+    assign lwh2f_clock = pll_clk_lwh2f;
+    assign clock_100 = pll_clk_100;
 
     // Generate n_initdone
     wire ninit_done;
@@ -47,22 +59,46 @@ module clocks_and_resets (
         .refclk  (fpga_clk_100),
         .locked  (pll_locked),
         .rst     (pll_reset),
-        .outclk_0(pll_clk_100)
+        .outclk_0(pll_clk_f2h),
+        .outclk_1(pll_clk_lwh2f),
+        .outclk_2(pll_clk_100)
     );
 
     // Generate a system reset based on the PLL lock status
     // and the HPS to FPGA reset signal
     assign system_reset = ~pll_locked | h2f_reset_in;
 
-    // Create a synchronized system reset signal
+    // Create a synchronized FPGA to HPS reset signal
     // to the system clock domain
     altera_std_synchronizer #(
         .depth(3)
-    ) fpga_reset_n_sync (
+    ) fpga_reset_n_sync_0 (
+        .clk    (pll_clk_f2h),
+        .reset_n(~system_reset),
+        .din    (1'b1),
+        .dout   (f2h_reset_n)
+    );
+
+    // Create a synchronized LWH2F to FPGA reset signal
+    // to the LWH2F clock domain
+    altera_std_synchronizer #(
+        .depth(3)
+    ) fpga_reset_n_sync_1 (
+        .clk    (pll_clk_lwh2f),
+        .reset_n(~system_reset),
+        .din    (1'b1),
+        .dout   (lwh2f_reset_n)
+    );
+
+    // Create a synchronized 100 MHz reset signal
+    // to the 100 MHz clock domain
+    altera_std_synchronizer #(
+        .depth(3)
+    ) fpga_reset_n_sync_2 (
         .clk    (pll_clk_100),
         .reset_n(~system_reset),
         .din    (1'b1),
-        .dout   (system_reset_n)
+        .dout   (reset_100_n)
     );
 
 endmodule

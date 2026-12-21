@@ -31,7 +31,7 @@ set_global_assignment -name LAST_QUARTUS_VERSION "26.3.1 Pro Edition"
 
 # Device properties
 set_global_assignment -name FAMILY "Agilex 5"
-set_global_assignment -name DEVICE A5DD064AB32BE2V
+set_global_assignment -name DEVICE A5DD064AB32BE1V
 
 
 # Toplevel and toplevel RTL
@@ -88,88 +88,88 @@ set_global_assignment -name NUMBER_OF_SLAVE_DEVICE 1
 # Clocks, resets, GPIO
 set_location_assignment PIN_K29 -to pll_refclk_156M25 -comment IOBANK_3B_T
 set_instance_assignment -name IO_STANDARD "1.2-V TRUE DIFFERENTIAL SIGNALING" -to pll_refclk_156M25 -entity datamover
-set_instance_assignment -name INPUT_TERMINATION OFF -to pll_refclk_156M25
+set_instance_assignment -name INPUT_TERMINATION OFF -to pll_refclk_156M25 -entity datamover
 set_location_assignment PIN_M29 -to "pll_refclk_156M25(n)" -comment IOBANK_3B_T
 set_instance_assignment -name IO_STANDARD "1.2-V TRUE DIFFERENTIAL SIGNALING" -to "pll_refclk_156M25(n)" -entity datamover
-set_instance_assignment -name INPUT_TERMINATION OFF -to pll_refclk_156M25(n)
+set_instance_assignment -name INPUT_TERMINATION OFF -to "pll_refclk_156M25(n)" -entity datamover
 set_location_assignment PIN_BF96 -to fpga_reset_n
 set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to fpga_reset_n -entity datamover
-set_instance_assignment -name INPUT_TERMINATION OFF -to fpga_reset_n
+set_instance_assignment -name INPUT_TERMINATION OFF -to fpga_reset_n -entity datamover
 # HPS IO48 Peripherals
-set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to hps_jtag_tdo
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_jtag_tck
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_jtag_tms
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_jtag_tdi
-set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to hps_emac2_TX_CLK
-set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_emac2_TX_CTL
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_emac2_RX_CLK
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_emac2_RX_CTL
-set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_emac2_TXD0
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_emac2_RXD0
-set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_emac2_TXD1
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_emac2_RXD1
-set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_emac2_TXD2
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_emac2_RXD2
-set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_emac2_TXD3
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_emac2_RXD3
-set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to hps_emac2_MDIO
-set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to hps_emac2_MDC
-set_instance_assignment -name AUTO_OPEN_DRAIN_PINS ON -to hps_emac2_MDIO
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_emac2_MDIO
-set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to hps_uart0_TX
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_uart0_RX
-set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to hps_gpio0_io0
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_gpio0_io0
-set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to hps_gpio0_io1
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_gpio0_io1
-set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to hps_gpio0_io11
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_gpio0_io11
-set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to hps_gpio1_io3
-set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to hps_gpio1_io4
-set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_STP
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_usb1_CLK
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_usb1_DIR
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_usb1_NXT
-set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA0
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_usb1_DATA0
-set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA1
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_usb1_DATA1
-set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA2
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_usb1_DATA2
-set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA3
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_usb1_DATA3
-set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA4
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_usb1_DATA4
-set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA5
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_usb1_DATA5
-set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA6
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_usb1_DATA6
-set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA7
-set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_usb1_DATA7
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to hps_jtag_tdo -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_jtag_tck -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_jtag_tms -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_jtag_tdi -entity datamover
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to hps_emac2_TX_CLK -entity datamover
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_emac2_TX_CTL -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_emac2_RX_CLK -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_emac2_RX_CTL -entity datamover
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_emac2_TXD0 -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_emac2_RXD0 -entity datamover
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_emac2_TXD1 -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_emac2_RXD1 -entity datamover
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_emac2_TXD2 -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_emac2_RXD2 -entity datamover
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_emac2_TXD3 -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_emac2_RXD3 -entity datamover
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to hps_emac2_MDIO -entity datamover
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to hps_emac2_MDC -entity datamover
+set_instance_assignment -name AUTO_OPEN_DRAIN_PINS ON -to hps_emac2_MDIO -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_emac2_MDIO -entity datamover
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to hps_uart0_TX -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_uart0_RX -entity datamover
+set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to hps_gpio0_io0 -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_gpio0_io0 -entity datamover
+set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to hps_gpio0_io1 -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_gpio0_io1 -entity datamover
+set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to hps_gpio0_io11 -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_gpio0_io11 -entity datamover
+set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to hps_gpio1_io3 -entity datamover
+set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to hps_gpio1_io4 -entity datamover
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_STP -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_usb1_CLK -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_usb1_DIR -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_usb1_NXT -entity datamover
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA0 -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_usb1_DATA0 -entity datamover
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA1 -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_usb1_DATA1 -entity datamover
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA2 -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_usb1_DATA2 -entity datamover
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA3 -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_usb1_DATA3 -entity datamover
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA4 -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_usb1_DATA4 -entity datamover
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA5 -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_usb1_DATA5 -entity datamover
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA6 -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_usb1_DATA6 -entity datamover
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_usb1_DATA7 -entity datamover
+set_instance_assignment -name WEAK_PULL_UP_DN_SEL PULL_UP_20 -to hps_usb1_DATA7 -entity datamover
 
 # HPS USB1 (3.1) IO interface
 set_location_assignment PIN_BK96 -to usb31_io_usb31_id
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to usb31_io_usb31_id
-set_instance_assignment -name INPUT_TERMINATION OFF -to usb31_io_usb31_id
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to usb31_io_usb31_id -entity datamover
+set_instance_assignment -name INPUT_TERMINATION OFF -to usb31_io_usb31_id -entity datamover
 set_location_assignment PIN_BY105 -to usb31_io_vbus_det
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to usb31_io_vbus_det
-set_instance_assignment -name INPUT_TERMINATION OFF -to usb31_io_vbus_det
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to usb31_io_vbus_det -entity datamover
+set_instance_assignment -name INPUT_TERMINATION OFF -to usb31_io_vbus_det -entity datamover
 set_location_assignment PIN_CB111 -to usb31_io_flt_bar
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to usb31_io_flt_bar
-set_instance_assignment -name INPUT_TERMINATION OFF -to usb31_io_flt_bar
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to usb31_io_flt_bar -entity datamover
+set_instance_assignment -name INPUT_TERMINATION OFF -to usb31_io_flt_bar -entity datamover
 set_location_assignment PIN_BT96 -to usb31_io_usb_ctrl
-set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to usb31_io_usb_ctrl
-set_instance_assignment -name OUTPUT_TERMINATION "SERIES 40 OHM WITHOUT CALIBRATION" -to usb31_io_usb_ctrl
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to usb31_io_usb_ctrl -entity datamover
+set_instance_assignment -name OUTPUT_TERMINATION "SERIES 40 OHM WITHOUT CALIBRATION" -to usb31_io_usb_ctrl -entity datamover
 set_location_assignment PIN_AC89 -to usb31_phy_refclk_p
-set_instance_assignment -name IO_STANDARD "CURRENT MODE LOGIC (CML)" -to usb31_phy_refclk_p
+set_instance_assignment -name IO_STANDARD "CURRENT MODE LOGIC (CML)" -to usb31_phy_refclk_p -entity datamover
 set_location_assignment PIN_U112 -to usb31_phy_rx_serial_p
-set_instance_assignment -name IO_STANDARD "HIGH SPEED DIFFERENTIAL I/O" -to usb31_phy_rx_serial_p
+set_instance_assignment -name IO_STANDARD "HIGH SPEED DIFFERENTIAL I/O" -to usb31_phy_rx_serial_p -entity datamover
 set_location_assignment PIN_U110 -to usb31_phy_rx_serial_n
-set_instance_assignment -name IO_STANDARD "HIGH SPEED DIFFERENTIAL I/O" -to usb31_phy_rx_serial_n
+set_instance_assignment -name IO_STANDARD "HIGH SPEED DIFFERENTIAL I/O" -to usb31_phy_rx_serial_n -entity datamover
 set_location_assignment PIN_R106 -to usb31_phy_tx_serial_p
-set_instance_assignment -name IO_STANDARD "HIGH SPEED DIFFERENTIAL I/O" -to usb31_phy_tx_serial_p
+set_instance_assignment -name IO_STANDARD "HIGH SPEED DIFFERENTIAL I/O" -to usb31_phy_tx_serial_p -entity datamover
 set_location_assignment PIN_R103 -to usb31_phy_tx_serial_n
-set_instance_assignment -name IO_STANDARD "HIGH SPEED DIFFERENTIAL I/O" -to usb31_phy_tx_serial_n
+set_instance_assignment -name IO_STANDARD "HIGH SPEED DIFFERENTIAL I/O" -to usb31_phy_tx_serial_n -entity datamover
 # HPS EMIF
 set_location_assignment PIN_T69 -to emif_hps_emif_mem_0_mem_ck_t
 set_location_assignment PIN_V69 -to emif_hps_emif_mem_0_mem_ck_c
@@ -235,75 +235,76 @@ set_location_assignment PIN_F66 -to emif_hps_emif_ref_clk_0_clk
 set_location_assignment PIN_D66 -to "emif_hps_emif_ref_clk_0_clk(n)"
 set_location_assignment PIN_T76 -to emif_hps_emif_mem_0_mem_reset_n
 
+
 # Variant IP source files
-set_global_assignment -name IP_FILE ip/hps_subsys/agilex_hps.ip
-set_global_assignment -name IP_FILE ip/hps_subsys/emif_io96b_hps.ip
-set_global_assignment -name QSYS_FILE hps_subsys.qsys
+set_global_assignment -name VDS_IP_FILE src/vds/hps_subsys/ip/agilex_hps.ip -tag "vds::hps_subsys"
+set_global_assignment -name VDS_FILE src/vds/hps_subsys/hps_subsys.vds -tag "vds::hps_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/hps_subsys/ip/hps_subsys_emif_io96b_ecc_hps.ip -tag "vds::hps_subsys"
 
-set_global_assignment -name IP_FILE ip/fabric_subsys/fabric_subsys_h2f_clock.ip
-set_global_assignment -name IP_FILE ip/fabric_subsys/fabric_subsys_h2f_reset.ip
-set_global_assignment -name IP_FILE ip/fabric_subsys/fabric_subsys_lwh2f_clock.ip
-set_global_assignment -name IP_FILE ip/fabric_subsys/fabric_subsys_lwh2f_reset.ip
-set_global_assignment -name IP_FILE ip/fabric_subsys/fabric_subsys_f2h_clock.ip
-set_global_assignment -name IP_FILE ip/fabric_subsys/fabric_subsys_f2h_reset.ip
-set_global_assignment -name IP_FILE ip/fabric_subsys/fabric_subsys_f2sdram_clock.ip
-set_global_assignment -name IP_FILE ip/fabric_subsys/fabric_subsys_f2sdram_reset.ip
-set_global_assignment -name IP_FILE ip/fabric_subsys/h2f_axi_bridge.ip
-set_global_assignment -name IP_FILE ip/fabric_subsys/lwh2f_axi_bridge.ip
-set_global_assignment -name IP_FILE ip/fabric_subsys/u_ace5lite_cache_coherency_translator.ip
-set_global_assignment -name IP_FILE ip/fabric_subsys/f2sdram_adapter.ip
-set_global_assignment -name IP_FILE ip/fabric_subsys/u_pmon_h2f.ip
-set_global_assignment -name IP_FILE ip/fabric_subsys/u_pmon_lwh2f.ip
-set_global_assignment -name IP_FILE ip/fabric_subsys/u_pmon_f2h.ip
-set_global_assignment -name IP_FILE ip/fabric_subsys/u_pmon_f2sdram.ip
-set_global_assignment -name IP_FILE ip/fabric_subsys/u_ocm_a.ip
-set_global_assignment -name IP_FILE ip/fabric_subsys/u_ocm_b.ip
-set_global_assignment -name IP_FILE ip/fabric_subsys/u_ocm_c.ip
-set_global_assignment -name IP_FILE ip/fabric_subsys/u_ocm_d.ip
-set_global_assignment -name IP_FILE ip/fabric_subsys/sld_jtag_bridge_host.ip
-set_global_assignment -name IP_FILE ip/fabric_subsys/configuration_reset_release_to_debug_logic.ip
-set_global_assignment -name QSYS_FILE fabric_subsys.qsys
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/fabric_subsys_h2f_clock.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/fabric_subsys_h2f_reset.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/fabric_subsys_lwh2f_clock.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/fabric_subsys_lwh2f_reset.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/fabric_subsys_f2h_clock.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/fabric_subsys_f2h_reset.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/fabric_subsys_f2sdram_clock.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/fabric_subsys_f2sdram_reset.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/h2f_axi_bridge.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/lwh2f_axi_bridge.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/u_ace5lite_cache_coherency_translator.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/f2sdram_adapter.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/u_pmon_h2f.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/u_pmon_lwh2f.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/u_pmon_f2h.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/u_pmon_f2sdram.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/u_ocm_a.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/u_ocm_b.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/u_ocm_c.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/u_ocm_d.ip -tag "vds::fabric_subsys"
+set_global_assignment -name IP_FILE src/ip/sld_jtag_bridge_host.ip
+set_global_assignment -name IP_FILE src/ip/configuration_reset_release_to_debug_logic.ip
+set_global_assignment -name VDS_FILE src/vds/fabric_subsys/fabric_subsys.vds -tag "vds::fabric_subsys"
 
-set_global_assignment -name IP_FILE ip/f2h_dmac_subsys/f2h_dmac_subsys_clock_bridge.ip
-set_global_assignment -name IP_FILE ip/f2h_dmac_subsys/f2h_dmac_subsys_reset_bridge.ip
-set_global_assignment -name IP_FILE ip/f2h_dmac_subsys/f2h_dmac_subsys_dmac_config.ip
-set_global_assignment -name IP_FILE ip/f2h_dmac_subsys/f2h_dmac_subsys_msgdma_to_f2h.ip
-set_global_assignment -name IP_FILE ip/f2h_dmac_subsys/f2h_dmac_subsys_msgdma_read.ip
-set_global_assignment -name IP_FILE ip/f2h_dmac_subsys/f2h_dmac_subsys_read_descriptor_ocm.ip
-set_global_assignment -name IP_FILE ip/f2h_dmac_subsys/f2h_dmac_subsys_msgdma_write.ip
-set_global_assignment -name IP_FILE ip/f2h_dmac_subsys/f2h_dmac_subsys_write_descrptor_ocm.ip
-set_global_assignment -name IP_FILE ip/f2h_dmac_subsys/f2h_dmac_subsys_msgdma_to_ocm.ip
-set_global_assignment -name QSYS_FILE f2h_dmac_subsys.qsys
+set_global_assignment -name VDS_IP_FILE src/vds/f2h_dmac_subsys/ip/f2h_dmac_subsys_clock_bridge.ip -tag "vds::f2h_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2h_dmac_subsys/ip/f2h_dmac_subsys_reset_bridge.ip -tag "vds::f2h_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2h_dmac_subsys/ip/f2h_dmac_subsys_dmac_config.ip -tag "vds::f2h_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2h_dmac_subsys/ip/f2h_dmac_subsys_msgdma_to_f2h.ip -tag "vds::f2h_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2h_dmac_subsys/ip/f2h_dmac_subsys_msgdma_read.ip -tag "vds::f2h_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2h_dmac_subsys/ip/f2h_dmac_subsys_read_descriptor_ocm.ip -tag "vds::f2h_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2h_dmac_subsys/ip/f2h_dmac_subsys_msgdma_write.ip -tag "vds::f2h_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2h_dmac_subsys/ip/f2h_dmac_subsys_write_descrptor_ocm.ip -tag "vds::f2h_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2h_dmac_subsys/ip/f2h_dmac_subsys_msgdma_to_ocm.ip -tag "vds::f2h_dmac_subsys"
+set_global_assignment -name VDS_FILE src/vds/f2h_dmac_subsys/f2h_dmac_subsys.vds -tag "vds::f2h_dmac_subsys"
 
-set_global_assignment -name IP_FILE ip/f2sdram_dmac_subsys/u_clock_bridge.ip
-set_global_assignment -name IP_FILE ip/f2sdram_dmac_subsys/u_reset_bridge.ip
-set_global_assignment -name IP_FILE ip/f2sdram_dmac_subsys/u_dmac_config.ip
-set_global_assignment -name IP_FILE ip/f2sdram_dmac_subsys/u_msgdma_to_f2sdram.ip
-set_global_assignment -name IP_FILE ip/f2sdram_dmac_subsys/u_msgdma_read.ip
-set_global_assignment -name IP_FILE ip/f2sdram_dmac_subsys/f2sdram_dmac_subsys_read_descriptor_ocm.ip
-set_global_assignment -name IP_FILE ip/f2sdram_dmac_subsys/u_msgdma_write.ip
-set_global_assignment -name IP_FILE ip/f2sdram_dmac_subsys/f2sdram_dmac_subsys_write_descriptor_ocm.ip
-set_global_assignment -name IP_FILE ip/f2sdram_dmac_subsys/u_msgdma_to_ocm.ip
-set_global_assignment -name QSYS_FILE f2sdram_dmac_subsys.qsys
+set_global_assignment -name VDS_IP_FILE src/vds/f2sdram_dmac_subsys/ip/u_clock_bridge.ip -tag "vds::f2sdram_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2sdram_dmac_subsys/ip/u_reset_bridge.ip -tag "vds::f2sdram_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2sdram_dmac_subsys/ip/u_dmac_config.ip -tag "vds::f2sdram_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2sdram_dmac_subsys/ip/u_msgdma_to_f2sdram.ip -tag "vds::f2sdram_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2sdram_dmac_subsys/ip/u_msgdma_read.ip -tag "vds::f2sdram_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2sdram_dmac_subsys/ip/f2sdram_dmac_subsys_read_descriptor_ocm.ip -tag "vds::f2sdram_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2sdram_dmac_subsys/ip/u_msgdma_write.ip -tag "vds::f2sdram_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2sdram_dmac_subsys/ip/f2sdram_dmac_subsys_write_descriptor_ocm.ip -tag "vds::f2sdram_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2sdram_dmac_subsys/ip/u_msgdma_to_ocm.ip -tag "vds::f2sdram_dmac_subsys"
+set_global_assignment -name VDS_FILE src/vds/f2sdram_dmac_subsys/f2sdram_dmac_subsys.vds -tag "vds::f2sdram_dmac_subsys"
 
-set_global_assignment -name IP_FILE ip/shell_subsys/clks_and_rsts.ip
-set_global_assignment -name IP_FILE ip/shell_subsys/gts_reset_sequencer.ip
-set_global_assignment -name IP_FILE ip/shell_subsys/sys_pll.ip
-set_global_assignment -name IP_FILE ip/shell_subsys/user_rst_clkgate.ip
-set_global_assignment -name QSYS_FILE shell_subsys.qsys
+set_global_assignment -name VDS_IP_FILE src/vds/shell_subsys/ip/clks_and_rsts.ip -tag "vds::shell_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/shell_subsys/ip/gts_reset_sequencer.ip -tag "vds::shell_subsys"
+set_global_assignment -name IP_FILE src/ip/sys_pll.ip
+set_global_assignment -name IP_FILE src/ip/user_rst_clkgate.ip
+set_global_assignment -name VDS_FILE src/vds/shell_subsys/shell_subsys.vds -tag "vds::shell_subsys"
 
-set_global_assignment -name IP_FILE ip/datamover_top/usbpr_clock.ip
-set_global_assignment -name IP_FILE ip/datamover_top/usbpr_reset.ip
-set_global_assignment -name IP_FILE ip/datamover_top/lwh2f_reset_bridge.ip
-set_global_assignment -name IP_FILE ip/datamover_top/h2f_clock_bridge.ip
-set_global_assignment -name IP_FILE ip/datamover_top/h2f_reset_bridge.ip
-set_global_assignment -name IP_FILE ip/datamover_top/lwh2f_clock_bridge.ip
-set_global_assignment -name IP_FILE ip/datamover_top/f2h_clock_bridge.ip
-set_global_assignment -name IP_FILE ip/datamover_top/f2h_reset_bridge.ip
-set_global_assignment -name IP_FILE ip/datamover_top/f2sdram_clock_bridge.ip
-set_global_assignment -name IP_FILE ip/datamover_top/f2sdram_reset_bridge.ip
-set_global_assignment -name IP_FILE ip/datamover_top/sld_jtag_bridge_agent.ip
-set_global_assignment -name QSYS_FILE datamover_top.qsys
+set_global_assignment -name VDS_IP_FILE src/vds/datamover_top/ip/usbpr_clock.ip -tag "vds::datamover_top"
+set_global_assignment -name VDS_IP_FILE src/vds/datamover_top/ip/usbpr_reset.ip -tag "vds::datamover_top"
+set_global_assignment -name VDS_IP_FILE src/vds/datamover_top/ip/lwh2f_reset_bridge.ip -tag "vds::datamover_top"
+set_global_assignment -name VDS_IP_FILE src/vds/datamover_top/ip/h2f_clock_bridge.ip -tag "vds::datamover_top"
+set_global_assignment -name VDS_IP_FILE src/vds/datamover_top/ip/h2f_reset_bridge.ip -tag "vds::datamover_top"
+set_global_assignment -name VDS_IP_FILE src/vds/datamover_top/ip/lwh2f_clock_bridge.ip -tag "vds::datamover_top"
+set_global_assignment -name VDS_IP_FILE src/vds/datamover_top/ip/f2h_clock_bridge.ip -tag "vds::datamover_top"
+set_global_assignment -name VDS_IP_FILE src/vds/datamover_top/ip/f2h_reset_bridge.ip -tag "vds::datamover_top"
+set_global_assignment -name VDS_IP_FILE src/vds/datamover_top/ip/f2sdram_clock_bridge.ip -tag "vds::datamover_top"
+set_global_assignment -name VDS_IP_FILE src/vds/datamover_top/ip/f2sdram_reset_bridge.ip -tag "vds::datamover_top"
+set_global_assignment -name IP_FILE src/ip/sld_jtag_bridge_agent.ip
+set_global_assignment -name VDS_FILE src/vds/datamover_top/datamover_top.vds -tag "vds::datamover_top"
 
 
 # Variant RTL source files
@@ -333,5 +334,8 @@ set_global_assignment -name DESIGN_ASSISTANT_WAIVER_FILE datamover.dawf
 #set_instance_assignment -name PARTITION_COLOUR 4283486463 -to datamover -entity datamover
 #set_instance_assignment -name PARTITION_COLOUR 4286438143 -to auto_fab_0 -entity datamover
 #set_instance_assignment -name PARTITION_COLOUR 4294956150 -to u_datamover_top|u_fabric_subsys|auto_fab_1 -entity datamover
-set_global_assignment -name BOARD default
 set_global_assignment -name INI_VARS "ASM_ENABLE_ADVANCED_DEVICES=ON;"
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 100
+set_global_assignment -name BOARD default
+set_global_assignment -name FLOW_ENABLE_HYPER_RETIMER_FAST_FORWARD ON

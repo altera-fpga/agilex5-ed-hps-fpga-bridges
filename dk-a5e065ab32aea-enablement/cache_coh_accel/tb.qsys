@@ -54,7 +54,7 @@ Altera and sold by Altera or its authorized distributors.-->
          type = "String";
       }
    }
-   element cache_coh_accel_subsys_0
+   element cca_subsys_0
    {
       datum _sortIndex
       {
@@ -62,7 +62,7 @@ Altera and sold by Altera or its authorized distributors.-->
          type = "int";
       }
    }
-   element cache_coh_accel_subsys_0.u_msgdma_config_s0
+   element cca_subsys_0.u_msgdma_config_s0
    {
       datum baseAddress
       {
@@ -70,7 +70,7 @@ Altera and sold by Altera or its authorized distributors.-->
          type = "String";
       }
    }
-   element cache_coh_accel_subsys_0.u_msgdma_read_csr_irq
+   element cca_subsys_0.u_msgdma_read_csr_irq
    {
       datum _tags
       {
@@ -78,7 +78,7 @@ Altera and sold by Altera or its authorized distributors.-->
          type = "String";
       }
    }
-   element cache_coh_accel_subsys_0.u_reset_in_reset
+   element cca_subsys_0.u_reset_in_reset
    {
       datum _tags
       {
@@ -962,7 +962,7 @@ Altera and sold by Altera or its authorized distributors.-->
       <altera:module altera:enabled="true" altera:auto_export="false">
         <altera:entity_info>
           <ipxact:vendor>Altera Corporation</ipxact:vendor>
-          <ipxact:library>cache_coh_accel_subsys_0</ipxact:library>
+          <ipxact:library>cca_subsys_0</ipxact:library>
           <ipxact:name>altera_generic_component</ipxact:name>
           <ipxact:version>1.0</ipxact:version>
         </altera:entity_info>
@@ -1795,7 +1795,7 @@ Altera and sold by Altera or its authorized distributors.-->
                     &lt;parameterValueMap&gt;
                         &lt;entry&gt;
                             &lt;key&gt;associatedAddressablePoint&lt;/key&gt;
-                            &lt;value&gt;cache_coh_accel_subsys_0.u_msgdma_config_s0&lt;/value&gt;
+                            &lt;value&gt;cca_subsys_0.u_msgdma_config_s0&lt;/value&gt;
                         &lt;/entry&gt;
                         &lt;entry&gt;
                             &lt;key&gt;associatedClock&lt;/key&gt;
@@ -1841,7 +1841,7 @@ Altera and sold by Altera or its authorized distributors.-->
                     &lt;parameterValueMap&gt;
                         &lt;entry&gt;
                             &lt;key&gt;associatedAddressablePoint&lt;/key&gt;
-                            &lt;value&gt;cache_coh_accel_subsys_0.u_msgdma_config_s0&lt;/value&gt;
+                            &lt;value&gt;cca_subsys_0.u_msgdma_config_s0&lt;/value&gt;
                         &lt;/entry&gt;
                         &lt;entry&gt;
                             &lt;key&gt;associatedClock&lt;/key&gt;
@@ -1899,8 +1899,8 @@ Altera and sold by Altera or its authorized distributors.-->
         &lt;/interfaces&gt;
     &lt;/boundary&gt;
     &lt;originalModuleInfo&gt;
-        &lt;className&gt;cache_coh_accel_subsys&lt;/className&gt;
-        &lt;displayName&gt;cache_coh_accel_subsys&lt;/displayName&gt;
+        &lt;className&gt;cca_subsys&lt;/className&gt;
+        &lt;displayName&gt;cca_subsys&lt;/displayName&gt;
     &lt;/originalModuleInfo&gt;
     &lt;systemInfoParameterDescriptors&gt;
         &lt;descriptors&gt;
@@ -2055,7 +2055,7 @@ Altera and sold by Altera or its authorized distributors.-->
               <ipxact:value>&lt;cpuHashInfoDefinition&gt;
     &lt;cpuHashInfoMap&gt;
         &lt;entry&gt;
-            &lt;key&gt;cache_coh_accel_subsys_0.u_msgdma2axi4_m0&lt;/key&gt;
+            &lt;key&gt;cca_subsys_0.u_msgdma2axi4_m0&lt;/key&gt;
             &lt;value&gt;0:7bf9198c&lt;/value&gt;
         &lt;/entry&gt;
     &lt;/cpuHashInfoMap&gt;
@@ -2075,39 +2075,39 @@ Altera and sold by Altera or its authorized distributors.-->
               <ipxact:name>generationInfoDefinition</ipxact:name>
               <ipxact:displayName>Generation Behavior</ipxact:displayName>
               <ipxact:value>&lt;generationInfoDefinition&gt;
-    &lt;hdlLibraryName&gt;cache_coh_accel_subsys&lt;/hdlLibraryName&gt;
+    &lt;hdlLibraryName&gt;cca_subsys&lt;/hdlLibraryName&gt;
     &lt;fileSets&gt;
         &lt;fileSet&gt;
-            &lt;fileSetName&gt;cache_coh_accel_subsys&lt;/fileSetName&gt;
-            &lt;fileSetFixedName&gt;cache_coh_accel_subsys&lt;/fileSetFixedName&gt;
+            &lt;fileSetName&gt;cca_subsys&lt;/fileSetName&gt;
+            &lt;fileSetFixedName&gt;cca_subsys&lt;/fileSetFixedName&gt;
             &lt;fileSetKind&gt;QUARTUS_SYNTH&lt;/fileSetKind&gt;
             &lt;fileSetFiles/&gt;
             &lt;fileSetFileChangeDefs/&gt;
         &lt;/fileSet&gt;
         &lt;fileSet&gt;
-            &lt;fileSetName&gt;cache_coh_accel_subsys&lt;/fileSetName&gt;
-            &lt;fileSetFixedName&gt;cache_coh_accel_subsys&lt;/fileSetFixedName&gt;
+            &lt;fileSetName&gt;cca_subsys&lt;/fileSetName&gt;
+            &lt;fileSetFixedName&gt;cca_subsys&lt;/fileSetFixedName&gt;
             &lt;fileSetKind&gt;SIM_VERILOG&lt;/fileSetKind&gt;
             &lt;fileSetFiles/&gt;
             &lt;fileSetFileChangeDefs/&gt;
         &lt;/fileSet&gt;
         &lt;fileSet&gt;
-            &lt;fileSetName&gt;cache_coh_accel_subsys&lt;/fileSetName&gt;
-            &lt;fileSetFixedName&gt;cache_coh_accel_subsys&lt;/fileSetFixedName&gt;
+            &lt;fileSetName&gt;cca_subsys&lt;/fileSetName&gt;
+            &lt;fileSetFixedName&gt;cca_subsys&lt;/fileSetFixedName&gt;
             &lt;fileSetKind&gt;SIM_VHDL&lt;/fileSetKind&gt;
             &lt;fileSetFiles/&gt;
             &lt;fileSetFileChangeDefs/&gt;
         &lt;/fileSet&gt;
         &lt;fileSet&gt;
-            &lt;fileSetName&gt;cache_coh_accel_subsys&lt;/fileSetName&gt;
-            &lt;fileSetFixedName&gt;cache_coh_accel_subsys&lt;/fileSetFixedName&gt;
+            &lt;fileSetName&gt;cca_subsys&lt;/fileSetName&gt;
+            &lt;fileSetFixedName&gt;cca_subsys&lt;/fileSetFixedName&gt;
             &lt;fileSetKind&gt;CDC&lt;/fileSetKind&gt;
             &lt;fileSetFiles/&gt;
             &lt;fileSetFileChangeDefs/&gt;
         &lt;/fileSet&gt;
         &lt;fileSet&gt;
-            &lt;fileSetName&gt;cache_coh_accel_subsys&lt;/fileSetName&gt;
-            &lt;fileSetFixedName&gt;cache_coh_accel_subsys&lt;/fileSetFixedName&gt;
+            &lt;fileSetName&gt;cca_subsys&lt;/fileSetName&gt;
+            &lt;fileSetFixedName&gt;cca_subsys&lt;/fileSetFixedName&gt;
             &lt;fileSetKind&gt;CDC_VHDL&lt;/fileSetKind&gt;
             &lt;fileSetFiles/&gt;
             &lt;fileSetFileChangeDefs/&gt;
@@ -2133,7 +2133,7 @@ Altera and sold by Altera or its authorized distributors.-->
             <ipxact:parameter parameterId="logicalView" type="string">
               <ipxact:name>logicalView</ipxact:name>
               <ipxact:displayName>Logical view</ipxact:displayName>
-              <ipxact:value>cache_coh_accel_subsys.qsys</ipxact:value>
+              <ipxact:value>cca_subsys.qsys</ipxact:value>
             </ipxact:parameter>
             <ipxact:parameter parameterId="moduleAssignmentDefinition" type="string">
               <ipxact:name>moduleAssignmentDefinition</ipxact:name>
@@ -3864,7 +3864,7 @@ Altera and sold by Altera or its authorized distributors.-->
                     &lt;consumedSystemInfos&gt;
                         &lt;entry&gt;
                             &lt;key&gt;ADDRESS_MAP&lt;/key&gt;
-                            &lt;value&gt;&amp;lt;address-map&amp;gt;&amp;lt;slave name='intel_onchip_memory_0.s1' start='0x0' end='0x40000' datawidth='32' /&amp;gt;&amp;lt;slave name='intel_niosv_m_0.dm_agent' start='0x40000' end='0x50000' datawidth='32' /&amp;gt;&amp;lt;slave name='intel_niosv_m_0.timer_sw_agent' start='0x51000' end='0x51040' datawidth='32' /&amp;gt;&amp;lt;slave name='tb_gpi_0.s1' start='0x51040' end='0x51050' datawidth='32' /&amp;gt;&amp;lt;slave name='tb_gpo_0.s1' start='0x51050' end='0x51060' datawidth='32' /&amp;gt;&amp;lt;slave name='jtag_uart_0.avalon_jtag_slave' start='0x51060' end='0x51068' datawidth='32' /&amp;gt;&amp;lt;slave name='accelerator_ram.s1' start='0x20000000' end='0x20080000' datawidth='32' /&amp;gt;&amp;lt;slave name='cache_coh_accel_subsys_0.u_msgdma_config_s0' start='0x30000000' end='0x40000000' datawidth='32' /&amp;gt;&amp;lt;/address-map&amp;gt;&lt;/value&gt;
+                            &lt;value&gt;&amp;lt;address-map&amp;gt;&amp;lt;slave name='intel_onchip_memory_0.s1' start='0x0' end='0x40000' datawidth='32' /&amp;gt;&amp;lt;slave name='intel_niosv_m_0.dm_agent' start='0x40000' end='0x50000' datawidth='32' /&amp;gt;&amp;lt;slave name='intel_niosv_m_0.timer_sw_agent' start='0x51000' end='0x51040' datawidth='32' /&amp;gt;&amp;lt;slave name='tb_gpi_0.s1' start='0x51040' end='0x51050' datawidth='32' /&amp;gt;&amp;lt;slave name='tb_gpo_0.s1' start='0x51050' end='0x51060' datawidth='32' /&amp;gt;&amp;lt;slave name='jtag_uart_0.avalon_jtag_slave' start='0x51060' end='0x51068' datawidth='32' /&amp;gt;&amp;lt;slave name='accelerator_ram.s1' start='0x20000000' end='0x20080000' datawidth='32' /&amp;gt;&amp;lt;slave name='cca_subsys_0.u_msgdma_config_s0' start='0x30000000' end='0x40000000' datawidth='32' /&amp;gt;&amp;lt;/address-map&amp;gt;&lt;/value&gt;
                         &lt;/entry&gt;
                     &lt;/consumedSystemInfos&gt;
                 &lt;/value&gt;
@@ -10636,7 +10636,7 @@ Altera and sold by Altera or its authorized distributors.-->
         <altera:connection_parameter altera:parameter_name="qsys_mm.syncResets" altera:parameter_value="TRUE"></altera:connection_parameter>
         <altera:connection_parameter altera:parameter_name="qsys_mm.widthAdapterImplementation" altera:parameter_value="GENERIC_CONVERTER"></altera:connection_parameter>
       </altera:connection>
-      <altera:connection altera:kind="avalon" altera:version="26.1" altera:start="intel_niosv_m_0.data_manager" altera:end="cache_coh_accel_subsys_0.u_msgdma_config_s0">
+      <altera:connection altera:kind="avalon" altera:version="26.1" altera:start="intel_niosv_m_0.data_manager" altera:end="cca_subsys_0.u_msgdma_config_s0">
         <altera:connection_parameter altera:parameter_name="arbitrationPriority" altera:parameter_value="1"></altera:connection_parameter>
         <altera:connection_parameter altera:parameter_name="baseAddress" altera:parameter_value="0x30000000"></altera:connection_parameter>
         <altera:connection_parameter altera:parameter_name="defaultConnection" altera:parameter_value="false"></altera:connection_parameter>
@@ -10682,7 +10682,7 @@ Altera and sold by Altera or its authorized distributors.-->
         <altera:connection_parameter altera:parameter_name="qsys_mm.syncResets" altera:parameter_value="TRUE"></altera:connection_parameter>
         <altera:connection_parameter altera:parameter_name="qsys_mm.widthAdapterImplementation" altera:parameter_value="GENERIC_CONVERTER"></altera:connection_parameter>
       </altera:connection>
-      <altera:connection altera:kind="avalon" altera:version="26.1" altera:start="cache_coh_accel_subsys_0.u_msgdma2axi4_m0" altera:end="accelerator_ram.s1">
+      <altera:connection altera:kind="avalon" altera:version="26.1" altera:start="cca_subsys_0.u_msgdma2axi4_m0" altera:end="accelerator_ram.s1">
         <altera:connection_parameter altera:parameter_name="arbitrationPriority" altera:parameter_value="1"></altera:connection_parameter>
         <altera:connection_parameter altera:parameter_name="baseAddress" altera:parameter_value="0x60000000"></altera:connection_parameter>
         <altera:connection_parameter altera:parameter_name="defaultConnection" altera:parameter_value="false"></altera:connection_parameter>
@@ -10711,14 +10711,14 @@ Altera and sold by Altera or its authorized distributors.-->
       <altera:connection altera:kind="clock" altera:version="26.1" altera:start="clock_in.out_clk" altera:end="tb_gpi_0.clk"></altera:connection>
       <altera:connection altera:kind="clock" altera:version="26.1" altera:start="clock_in.out_clk" altera:end="intel_onchip_memory_0.clk1"></altera:connection>
       <altera:connection altera:kind="clock" altera:version="26.1" altera:start="clock_in.out_clk" altera:end="accelerator_ram.clk1"></altera:connection>
-      <altera:connection altera:kind="clock" altera:version="26.1" altera:start="clock_in.out_clk" altera:end="cache_coh_accel_subsys_0.u_clock_in_clk"></altera:connection>
+      <altera:connection altera:kind="clock" altera:version="26.1" altera:start="clock_in.out_clk" altera:end="cca_subsys_0.u_clock_in_clk"></altera:connection>
       <altera:connection altera:kind="interrupt" altera:version="26.1" altera:start="intel_niosv_m_0.platform_irq_rx" altera:end="jtag_uart_0.irq">
         <altera:connection_parameter altera:parameter_name="irqNumber" altera:parameter_value="0"></altera:connection_parameter>
       </altera:connection>
-      <altera:connection altera:kind="interrupt" altera:version="26.1" altera:start="intel_niosv_m_0.platform_irq_rx" altera:end="cache_coh_accel_subsys_0.u_msgdma_read_csr_irq">
+      <altera:connection altera:kind="interrupt" altera:version="26.1" altera:start="intel_niosv_m_0.platform_irq_rx" altera:end="cca_subsys_0.u_msgdma_read_csr_irq">
         <altera:connection_parameter altera:parameter_name="irqNumber" altera:parameter_value="1"></altera:connection_parameter>
       </altera:connection>
-      <altera:connection altera:kind="interrupt" altera:version="26.1" altera:start="intel_niosv_m_0.platform_irq_rx" altera:end="cache_coh_accel_subsys_0.u_msgdma_write_csr_irq">
+      <altera:connection altera:kind="interrupt" altera:version="26.1" altera:start="intel_niosv_m_0.platform_irq_rx" altera:end="cca_subsys_0.u_msgdma_write_csr_irq">
         <altera:connection_parameter altera:parameter_name="irqNumber" altera:parameter_value="2"></altera:connection_parameter>
       </altera:connection>
       <altera:connection altera:kind="reset" altera:version="26.1" altera:start="reset_in.out_reset" altera:end="intel_niosv_m_0.reset"></altera:connection>
@@ -10727,7 +10727,7 @@ Altera and sold by Altera or its authorized distributors.-->
       <altera:connection altera:kind="reset" altera:version="26.1" altera:start="reset_in.out_reset" altera:end="tb_gpi_0.reset"></altera:connection>
       <altera:connection altera:kind="reset" altera:version="26.1" altera:start="reset_in.out_reset" altera:end="intel_onchip_memory_0.reset1"></altera:connection>
       <altera:connection altera:kind="reset" altera:version="26.1" altera:start="reset_in.out_reset" altera:end="accelerator_ram.reset1"></altera:connection>
-      <altera:connection altera:kind="reset" altera:version="26.1" altera:start="reset_in.out_reset" altera:end="cache_coh_accel_subsys_0.u_reset_in_reset"></altera:connection>
+      <altera:connection altera:kind="reset" altera:version="26.1" altera:start="reset_in.out_reset" altera:end="cca_subsys_0.u_reset_in_reset"></altera:connection>
     </altera:connections>
     <altera:interconnect_requirements></altera:interconnect_requirements>
     <altera:wire_level_connections></altera:wire_level_connections>
@@ -10790,7 +10790,7 @@ Altera and sold by Altera or its authorized distributors.-->
             <ipxact:busType vendor="intel" library="intel" name="avalon" version="26.1"></ipxact:busType>
           </ipxact:busInterface>
           <ipxact:busInterface>
-            <ipxact:name>cache_coh_accel_subsys_0.u_msgdma_config_s0</ipxact:name>
+            <ipxact:name>cca_subsys_0.u_msgdma_config_s0</ipxact:name>
             <ipxact:busType vendor="intel" library="intel" name="avalon" version="26.1"></ipxact:busType>
           </ipxact:busInterface>
           <ipxact:busInterface>
@@ -10807,10 +10807,10 @@ Altera and sold by Altera or its authorized distributors.-->
             <ipxact:busType vendor="intel" library="intel" name="avalon" version="26.1"></ipxact:busType>
           </ipxact:busInterface>
           <ipxact:busInterface>
-            <ipxact:name>cache_coh_accel_subsys_0.u_msgdma2axi4_m0</ipxact:name>
+            <ipxact:name>cca_subsys_0.u_msgdma2axi4_m0</ipxact:name>
             <ipxact:busType vendor="intel" library="intel" name="axi4" version="26.1"></ipxact:busType>
             <ipxact:master>
-              <ipxact:addressSpaceRef addressSpaceRef="cache_coh_accel_subsys_0.u_msgdma2axi4_m0">
+              <ipxact:addressSpaceRef addressSpaceRef="cca_subsys_0.u_msgdma2axi4_m0">
                 <ipxact:baseAddress>0x0000_0000_6000_0000</ipxact:baseAddress>
               </ipxact:addressSpaceRef>
             </ipxact:master>
@@ -10866,14 +10866,14 @@ Altera and sold by Altera or its authorized distributors.-->
                 <ipxact:range>0x0000_0040</ipxact:range>
               </ipxact:segment>
               <ipxact:segment>
-                <ipxact:name>cache_coh_accel_subsys_0.u_msgdma_config_s0</ipxact:name>
+                <ipxact:name>cca_subsys_0.u_msgdma_config_s0</ipxact:name>
                 <ipxact:addressOffset>0x3000_0000</ipxact:addressOffset>
                 <ipxact:range>0x1000_0000</ipxact:range>
               </ipxact:segment>
             </ipxact:segments>
           </ipxact:addressSpace>
           <ipxact:addressSpace>
-            <ipxact:name>cache_coh_accel_subsys_0.u_msgdma2axi4_m0</ipxact:name>
+            <ipxact:name>cca_subsys_0.u_msgdma2axi4_m0</ipxact:name>
             <ipxact:segments>
               <ipxact:segment>
                 <ipxact:name>accelerator_ram.s1</ipxact:name>

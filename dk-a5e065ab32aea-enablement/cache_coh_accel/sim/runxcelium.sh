@@ -41,9 +41,9 @@ QSYS_SIMDIR=$SIM_SCRIPT_GEN_DIR
 # compiled by the IP script)
 #
 xmvlog -sv $DESIGN_ROOT_DIR/src/clocks_and_resets.sv
-xmvlog -sv $DESIGN_ROOT_DIR/src/cca_accel_core.sv
-xmvlog -sv $DESIGN_ROOT_DIR/src/cca_accel_csr.sv
-xmvlog -sv $DESIGN_ROOT_DIR/src/cca_accel_top.sv
+xmvlog -sv $DESIGN_ROOT_DIR/src/accel_core.sv
+xmvlog -sv $DESIGN_ROOT_DIR/src/accel_csr.sv
+xmvlog -sv $DESIGN_ROOT_DIR/src/accel_top.sv
 xmvlog -sv $DESIGN_ROOT_DIR/cache_coh_accel.sv
 xmvlog -sv $DESIGN_ROOT_DIR/sim/hps_h2f_pkg.sv
 xmvlog -sv $DESIGN_ROOT_DIR/sim/hps_h2f_lw_pkg.sv

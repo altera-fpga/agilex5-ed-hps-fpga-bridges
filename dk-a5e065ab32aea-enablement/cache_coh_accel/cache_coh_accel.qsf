@@ -24,7 +24,7 @@
 # -------------------------------------------------------------------------- #
 # Quartus version assignments
 set_global_assignment -name ORIGINAL_QUARTUS_VERSION 24.3.0
-set_global_assignment -name LAST_QUARTUS_VERSION "26.3.0 Pro Edition"
+set_global_assignment -name LAST_QUARTUS_VERSION "26.3.1 Pro Edition"
 
 # Device properties for SM7+ board
 set_global_assignment -name FAMILY "Agilex 5"
@@ -258,35 +258,44 @@ set_location_assignment PIN_H87 -to emif_hps_emif_mem_0_mem_dbi_n[3]
 set_location_assignment PIN_B97 -to emif_hps_emif_mem_0_mem_dbi_n[4]
 
 # Variant IP source files
-set_global_assignment -name IP_FILE ip/cache_coh_accel_subsys/cache_coh_accel_subsys_reset_bridge_0.ip
-set_global_assignment -name IP_FILE ip/cache_coh_accel_subsys/cache_coh_accel_subsys_clock_bridge_0.ip
-set_global_assignment -name IP_FILE ip/cache_coh_accel_subsys/cache_coh_accel_subsys_msgdma_1.ip
-set_global_assignment -name IP_FILE ip/cache_coh_accel_subsys/cache_coh_accel_subsys_msgdma_0.ip
-set_global_assignment -name IP_FILE ip/cache_coh_accel_subsys/cache_coh_accel_subsys_mm_bridge_0.ip
-set_global_assignment -name IP_FILE ip/cache_coh_accel_subsys/cache_coh_accel_subsys_intel_onchip_memory_0.ip
-set_global_assignment -name IP_FILE ip/cache_coh_accel_subsys/cache_coh_accel_subsys_fpga2hps_msgdma2axi4.ip
-set_global_assignment -name IP_FILE ip/cache_coh_accel_subsys/cache_coh_accel_subsys_cca_accel_top_0.ip
-set_global_assignment -name QSYS_FILE cache_coh_accel_subsys.qsys
-set_global_assignment -name IP_FILE ip/hps_subsys/agilex_hps.ip
-set_global_assignment -name IP_FILE ip/hps_subsys/emif_io96b_hps.ip
-set_global_assignment -name QSYS_FILE hps_subsys.qsys
-set_global_assignment -name IP_FILE ip/shell_subsys/sys_pll.ip
-set_global_assignment -name IP_FILE ip/shell_subsys/user_rst_clkgate.ip
-set_global_assignment -name IP_FILE ip/shell_subsys/gts_reset_sequencer.ip
-set_global_assignment -name IP_FILE ip/shell_subsys/clks_and_rsts.ip
-set_global_assignment -name QSYS_FILE shell_subsys.qsys
-set_global_assignment -name IP_FILE ip/cca_fab_subsys/cca_fab_subsys_clock_bridge_0.ip
-set_global_assignment -name IP_FILE ip/cca_fab_subsys/cca_fab_subsys_reset_bridge_0.ip
-set_global_assignment -name IP_FILE ip/cca_fab_subsys/ace5lite_cache_coherency_translator.ip
-set_global_assignment -name IP_FILE ip/cca_fab_subsys/lwh2f_axi_bridge.ip
-set_global_assignment -name QSYS_FILE cca_fab_subsys.qsys
-set_global_assignment -name IP_FILE ip/cache_coh_top/sys_clock.ip
-set_global_assignment -name IP_FILE ip/cache_coh_top/sys_reset.ip
-set_global_assignment -name IP_FILE ip/cache_coh_top/h2f_terminator.ip
-set_global_assignment -name IP_FILE ip/cache_coh_top/f2sdram_terminator.ip
-set_global_assignment -name IP_FILE ip/cache_coh_top/sld_jtag_bridge_host.ip
-set_global_assignment -name IP_FILE ip/cache_coh_top/configuration_reset_release_to_debug_logic.ip
-set_global_assignment -name QSYS_FILE cache_coh_top.qsys
+set_global_assignment -name VDS_FILE src/vds/cache_coh_top/cache_coh_top.vds -tag "vds::cache_coh_top"
+set_global_assignment -name VDS_IP_FILE src/vds/cache_coh_top/ip/cache_coh_top_clock_bridge_2.ip -tag "vds::cache_coh_top"
+set_global_assignment -name VDS_IP_FILE src/vds/cache_coh_top/ip/cache_coh_top_clock_bridge_0.ip -tag "vds::cache_coh_top"
+set_global_assignment -name VDS_IP_FILE src/vds/cache_coh_top/ip/cache_coh_top_reset_bridge_0.ip -tag "vds::cache_coh_top"
+
+set_global_assignment -name VDS_IP_FILE src/vds/cache_coh_top/ip/f2sdram_terminator.ip -tag "vds::cache_coh_top"
+set_global_assignment -name VDS_IP_FILE src/vds/cache_coh_top/ip/h2f_terminator.ip -tag "vds::cache_coh_top"
+set_global_assignment -name VDS_IP_FILE src/vds/cache_coh_top/ip/cache_coh_top_clock_bridge_1.ip -tag "vds::cache_coh_top"
+set_global_assignment -name VDS_IP_FILE src/vds/cache_coh_top/ip/cache_coh_top_reset_bridge_1.ip -tag "vds::cache_coh_top"
+set_global_assignment -name VDS_IP_FILE src/vds/cache_coh_top/ip/cache_coh_top_reset_bridge_2.ip -tag "vds::cache_coh_top"
+
+set_global_assignment -name VDS_FILE src/vds/fabric_subsys/fabric_subsys.vds -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/ace5lite_cache_coherency_translator.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/fabric_subsys_clock_bridge_0.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/fabric_subsys_reset_bridge_0.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/fabric_subsys_clock_bridge_1.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/fabric_subsys_reset_bridge_1.ip -tag "vds::fabric_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/lwh2f_axi_bridge.ip -tag "vds::fabric_subsys"
+
+set_global_assignment -name VDS_FILE src/vds/cca_subsys/cca_subsys.vds -tag "vds::cca_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/cca_subsys/ip/cca_subsys_clock_bridge_0.ip -tag "vds::cca_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/cca_subsys/ip/cca_subsys_intel_onchip_memory_0.ip -tag "vds::cca_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/cca_subsys/ip/cca_subsys_fpga2hps_msgdma2axi4.ip -tag "vds::cca_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/cca_subsys/ip/cca_subsys_mm_bridge_0.ip -tag "vds::cca_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/cca_subsys/ip/cca_subsys_msgdma_0.ip -tag "vds::cca_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/cca_subsys/ip/cca_subsys_msgdma_1.ip -tag "vds::cca_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/cca_subsys/ip/cca_subsys_reset_bridge_0.ip -tag "vds::cca_subsys"
+set_global_assignment -name IP_FILE src/ip/cca_subsys_accel_top_0.ip
+
+set_global_assignment -name VDS_FILE src/vds/shell_subsys/shell_subsys.vds -tag "vds::shell_subsys"
+set_global_assignment -name IP_FILE src/ip/sys_pll.ip
+set_global_assignment -name IP_FILE src/ip/user_rst_clkgate.ip
+set_global_assignment -name VDS_IP_FILE src/vds/shell_subsys/ip/clks_and_rsts.ip -tag "vds::shell_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/shell_subsys/ip/gts_reset_sequencer.ip -tag "vds::shell_subsys"
+
+set_global_assignment -name VDS_FILE src/vds/hps_subsys/hps_subsys.vds -tag "vds::hps_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/hps_subsys/ip/agilex_hps.ip -tag "vds::hps_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/hps_subsys/ip/hps_subsys_emif_io96b_ecc_hps.ip -tag "vds::hps_subsys"
 
 # Variant TB IP files -- to be removed from 26.3 after CC cut-off
 set_global_assignment -name IP_FILE ip/tb/tb_clock_in.ip
@@ -299,9 +308,9 @@ set_global_assignment -name IP_FILE ip/tb/tb_intel_onchip_memory_0.ip
 
 # Variant RTL source files
 set_global_assignment -name SYSTEMVERILOG_FILE src/clocks_and_resets.sv
-set_global_assignment -name SYSTEMVERILOG_FILE src/cca_accel_csr.sv
-set_global_assignment -name SYSTEMVERILOG_FILE src/cca_accel_core.sv
-set_global_assignment -name SYSTEMVERILOG_FILE src/cca_accel_top.sv
+set_global_assignment -name SYSTEMVERILOG_FILE src/accel_csr.sv
+set_global_assignment -name SYSTEMVERILOG_FILE src/accel_core.sv
+set_global_assignment -name SYSTEMVERILOG_FILE src/accel_top.sv
 set_global_assignment -name SYSTEMVERILOG_FILE cache_coh_accel.sv
 
 # SDC files
@@ -319,22 +328,22 @@ set_global_assignment -name EDA_OUTPUT_DATA_FORMAT "VERILOG HDL" -section_id eda
 
 set_instance_assignment -name PARTITION_COLOUR 4294931667 -to cache_coh_accel -entity cache_coh_accel
 set_instance_assignment -name PARTITION_COLOUR 4294933094 -to auto_fab_0 -entity cache_coh_accel
-set_instance_assignment -name PLACE_REGION "X52 Y99 X67 Y139" -to u_cache_coh_top|u_cca_fab_subsys|u_cca_subsys|u_msgdma_read
-set_instance_assignment -name RESERVE_PLACE_REGION OFF -to u_cache_coh_top|u_cca_fab_subsys|u_cca_subsys|u_msgdma_read
-set_instance_assignment -name CORE_ONLY_PLACE_REGION ON -to u_cache_coh_top|u_cca_fab_subsys|u_cca_subsys|u_msgdma_read
-set_instance_assignment -name REGION_NAME u_msgdma_read -to u_cache_coh_top|u_cca_fab_subsys|u_cca_subsys|u_msgdma_read
-set_instance_assignment -name PLACE_REGION "X88 Y99 X102 Y139" -to u_cache_coh_top|u_cca_fab_subsys|u_cca_subsys|u_msgdma_write
-set_instance_assignment -name RESERVE_PLACE_REGION OFF -to u_cache_coh_top|u_cca_fab_subsys|u_cca_subsys|u_msgdma_write
-set_instance_assignment -name CORE_ONLY_PLACE_REGION ON -to u_cache_coh_top|u_cca_fab_subsys|u_cca_subsys|u_msgdma_write
-set_instance_assignment -name REGION_NAME u_msgdma_write -to u_cache_coh_top|u_cca_fab_subsys|u_cca_subsys|u_msgdma_write
-set_instance_assignment -name PLACE_REGION "X68 Y115 X85 Y134" -to u_cache_coh_top|u_cca_fab_subsys|u_cca_subsys|u_cca_accel_top
-set_instance_assignment -name RESERVE_PLACE_REGION OFF -to u_cache_coh_top|u_cca_fab_subsys|u_cca_subsys|u_cca_accel_top
-set_instance_assignment -name CORE_ONLY_PLACE_REGION ON -to u_cache_coh_top|u_cca_fab_subsys|u_cca_subsys|u_cca_accel_top
-set_instance_assignment -name REGION_NAME u_cca_accel_top -to u_cache_coh_top|u_cca_fab_subsys|u_cca_subsys|u_cca_accel_top
+set_instance_assignment -name PLACE_REGION "X52 Y99 X67 Y139" -to u_cache_coh_top|u_fabric_subsys|u_cca_subsys|u_msgdma_read
+set_instance_assignment -name RESERVE_PLACE_REGION OFF -to u_cache_coh_top|u_fabric_subsys|u_cca_subsys|u_msgdma_read
+set_instance_assignment -name CORE_ONLY_PLACE_REGION ON -to u_cache_coh_top|u_fabric_subsys|u_cca_subsys|u_msgdma_read
+set_instance_assignment -name REGION_NAME u_msgdma_read -to u_cache_coh_top|u_fabric_subsys|u_cca_subsys|u_msgdma_read
+set_instance_assignment -name PLACE_REGION "X88 Y99 X102 Y139" -to u_cache_coh_top|u_fabric_subsys|u_cca_subsys|u_msgdma_write
+set_instance_assignment -name RESERVE_PLACE_REGION OFF -to u_cache_coh_top|u_fabric_subsys|u_cca_subsys|u_msgdma_write
+set_instance_assignment -name CORE_ONLY_PLACE_REGION ON -to u_cache_coh_top|u_fabric_subsys|u_cca_subsys|u_msgdma_write
+set_instance_assignment -name REGION_NAME u_msgdma_write -to u_cache_coh_top|u_fabric_subsys|u_cca_subsys|u_msgdma_write
+set_instance_assignment -name PLACE_REGION "X68 Y115 X85 Y134" -to u_cache_coh_top|u_fabric_subsys|u_cca_subsys|u_accel_top
+set_instance_assignment -name RESERVE_PLACE_REGION OFF -to u_cache_coh_top|u_fabric_subsys|u_cca_subsys|u_accel_top
+set_instance_assignment -name CORE_ONLY_PLACE_REGION ON -to u_cache_coh_top|u_fabric_subsys|u_cca_subsys|u_accel_top
+set_instance_assignment -name REGION_NAME u_accel_top -to u_cache_coh_top|u_fabric_subsys|u_cca_subsys|u_accel_top
 set_instance_assignment -name PLACE_REGION "X2 Y6 X11 Y13" -to u_cache_coh_top|u_shell_subsys|u_clks_and_rsts
 set_instance_assignment -name RESERVE_PLACE_REGION OFF -to u_cache_coh_top|u_shell_subsys|u_clks_and_rsts
 set_instance_assignment -name CORE_ONLY_PLACE_REGION ON -to u_cache_coh_top|u_shell_subsys|u_clks_and_rsts
 set_instance_assignment -name REGION_NAME u_clks_and_rsts -to u_cache_coh_top|u_shell_subsys|u_clks_and_rsts
 
 # Register duplication for reset
-set_instance_assignment -name DUPLICATE_REGISTER 8 -to u_cache_coh_top|u_cca_fab_subsys|u_cca_subsys|u_cca_accel_top|u_accel_csr_if|sm_sys_rst -entity cache_coh_accel
+set_instance_assignment -name DUPLICATE_REGISTER 8 -to u_cache_coh_top|u_fabric_subsys|u_cca_subsys|u_accel_top|u_accel_csr_if|sm_sys_rst -entity cache_coh_accel

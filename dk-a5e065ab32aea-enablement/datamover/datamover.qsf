@@ -26,7 +26,7 @@
 
 # Quartus version assignments
 set_global_assignment -name ORIGINAL_QUARTUS_VERSION 24.3.0
-set_global_assignment -name LAST_QUARTUS_VERSION "26.3.0 Pro Edition"
+set_global_assignment -name LAST_QUARTUS_VERSION "26.3.1 Pro Edition"
 
 
 # Device properties
@@ -259,75 +259,71 @@ set_location_assignment PIN_B97 -to emif_hps_emif_mem_0_mem_dbi_n[4]
 
 
 # Variant IP source files
-set_global_assignment -name IP_FILE ip/hps_subsys/agilex_hps.ip
-set_global_assignment -name IP_FILE ip/hps_subsys/emif_io96b_hps.ip
-set_global_assignment -name QSYS_FILE hps_subsys.qsys
+set_global_assignment -name VDS_FILE src/vds/datamover_top/datamover_top.vds -tag "vds::datamover_top"
+set_global_assignment -name VDS_IP_FILE src/vds/datamover_top/ip/f2h_clock.ip -tag "vds::datamover_top"
+set_global_assignment -name VDS_IP_FILE src/vds/datamover_top/ip/f2h_reset.ip -tag "vds::datamover_top"
+set_global_assignment -name VDS_IP_FILE src/vds/datamover_top/ip/f2sdram_clock.ip -tag "vds::datamover_top"
+set_global_assignment -name VDS_IP_FILE src/vds/datamover_top/ip/f2sdram_reset.ip -tag "vds::datamover_top"
+set_global_assignment -name VDS_IP_FILE src/vds/datamover_top/ip/h2f_clock.ip -tag "vds::datamover_top"
+set_global_assignment -name VDS_IP_FILE src/vds/datamover_top/ip/h2f_reset.ip -tag "vds::datamover_top"
+set_global_assignment -name VDS_IP_FILE src/vds/datamover_top/ip/lwh2f_clock.ip -tag "vds::datamover_top"
+set_global_assignment -name VDS_IP_FILE src/vds/datamover_top/ip/lwh2f_reset.ip -tag "vds::datamover_top"
+set_global_assignment -name VDS_IP_FILE src/vds/datamover_top/ip/usbpr_clock.ip -tag "vds::datamover_top"
+set_global_assignment -name VDS_IP_FILE src/vds/datamover_top/ip/usbpr_reset.ip -tag "vds::datamover_top"
 
-set_global_assignment -name IP_FILE ip/shell_subsys/clks_and_rsts.ip
-set_global_assignment -name IP_FILE ip/shell_subsys/gts_reset_sequencer.ip
-set_global_assignment -name IP_FILE ip/shell_subsys/sys_pll.ip
-set_global_assignment -name IP_FILE ip/shell_subsys/user_rst_clkgate.ip
-set_global_assignment -name QSYS_FILE shell_subsys.qsys
+set_global_assignment -name VDS_FILE src/vds/dm_fab_subsys/dm_fab_subsys.vds -tag "vds::dm_fab_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/dm_fab_subsys/ip/ace5lite_cache_coherency_translator.ip -tag "vds::dm_fab_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/dm_fab_subsys/ip/f2sdram_adapter.ip -tag "vds::dm_fab_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/dm_fab_subsys/ip/fab_f2h_clock.ip -tag "vds::dm_fab_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/dm_fab_subsys/ip/fab_f2h_reset.ip -tag "vds::dm_fab_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/dm_fab_subsys/ip/fab_f2sdram_clock.ip -tag "vds::dm_fab_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/dm_fab_subsys/ip/fab_f2sdram_reset.ip -tag "vds::dm_fab_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/dm_fab_subsys/ip/fab_h2f_clock.ip -tag "vds::dm_fab_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/dm_fab_subsys/ip/fab_h2f_reset.ip -tag "vds::dm_fab_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/dm_fab_subsys/ip/fab_lwh2f_clock.ip -tag "vds::dm_fab_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/dm_fab_subsys/ip/fab_lwh2f_reset.ip -tag "vds::dm_fab_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/dm_fab_subsys/ip/h2f_axi_bridge.ip -tag "vds::dm_fab_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/dm_fab_subsys/ip/lwh2f_axi_bridge.ip -tag "vds::dm_fab_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/dm_fab_subsys/ip/dm_fab_subsys_ocm_a.ip -tag "vds::dm_fab_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/dm_fab_subsys/ip/dm_fab_subsys_ocm_b.ip -tag "vds::dm_fab_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/dm_fab_subsys/ip/dm_fab_subsys_ocm_c.ip -tag "vds::dm_fab_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/dm_fab_subsys/ip/dm_fab_subsys_ocm_d.ip -tag "vds::dm_fab_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/dm_fab_subsys/ip/dm_fab_subsys_pmon_f2h.ip -tag "vds::dm_fab_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/dm_fab_subsys/ip/dm_fab_subsys_pmon_f2sdram.ip -tag "vds::dm_fab_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/dm_fab_subsys/ip/dm_fab_subsys_pmon_h2f.ip -tag "vds::dm_fab_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/dm_fab_subsys/ip/dm_fab_subsys_pmon_lwh2f.ip -tag "vds::dm_fab_subsys"
 
-set_global_assignment -name IP_FILE ip/f2h_dmac_subsys/f2h_dmac_subsys_clock_bridge.ip
-set_global_assignment -name IP_FILE ip/f2h_dmac_subsys/f2h_dmac_subsys_reset_bridge.ip
-set_global_assignment -name IP_FILE ip/f2h_dmac_subsys/f2h_dmac_subsys_msgdma_to_f2h.ip
-set_global_assignment -name IP_FILE ip/f2h_dmac_subsys/f2h_dmac_subsys_msgdma_to_ocm.ip
-set_global_assignment -name IP_FILE ip/f2h_dmac_subsys/f2h_dmac_subsys_msgdma_read.ip
-set_global_assignment -name IP_FILE ip/f2h_dmac_subsys/f2h_dmac_subsys_msgdma_write.ip
-set_global_assignment -name IP_FILE ip/f2h_dmac_subsys/f2h_dmac_subsys_dmac_config.ip
-set_global_assignment -name IP_FILE ip/f2h_dmac_subsys/f2h_dmac_subsys_read_descriptor_ocm.ip
-set_global_assignment -name IP_FILE ip/f2h_dmac_subsys/f2h_dmac_subsys_write_descriptor_ocm.ip
-set_global_assignment -name QSYS_FILE f2h_dmac_subsys.qsys
+set_global_assignment -name VDS_FILE src/vds/f2h_dmac_subsys/f2h_dmac_subsys.vds -tag "vds::f2h_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2h_dmac_subsys/ip/f2h_dmac_subsys_clock_bridge.ip -tag "vds::f2h_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2h_dmac_subsys/ip/f2h_dmac_subsys_dmac_config.ip -tag "vds::f2h_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2h_dmac_subsys/ip/f2h_dmac_subsys_msgdma_read.ip -tag "vds::f2h_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2h_dmac_subsys/ip/f2h_dmac_subsys_msgdma_to_f2h.ip -tag "vds::f2h_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2h_dmac_subsys/ip/f2h_dmac_subsys_msgdma_to_ocm.ip -tag "vds::f2h_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2h_dmac_subsys/ip/f2h_dmac_subsys_msgdma_write.ip -tag "vds::f2h_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2h_dmac_subsys/ip/f2h_dmac_subsys_read_descriptor_ocm.ip -tag "vds::f2h_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2h_dmac_subsys/ip/f2h_dmac_subsys_reset_bridge.ip -tag "vds::f2h_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2h_dmac_subsys/ip/f2h_dmac_subsys_write_descriptor_ocm.ip -tag "vds::f2h_dmac_subsys"
 
-set_global_assignment -name IP_FILE ip/f2sdram_dmac_subsys/f2sdram_dmac_subsys_clock_bridge.ip
-set_global_assignment -name IP_FILE ip/f2sdram_dmac_subsys/f2sdram_dmac_subsys_reset_bridge.ip
-set_global_assignment -name IP_FILE ip/f2sdram_dmac_subsys/f2sdram_dmac_subsys_dmac_config.ip
-set_global_assignment -name IP_FILE ip/f2sdram_dmac_subsys/f2sdram_dmac_subsys_msgdma_to_f2sdram.ip
-set_global_assignment -name IP_FILE ip/f2sdram_dmac_subsys/f2sdram_dmac_subsys_msgdma_read.ip
-set_global_assignment -name IP_FILE ip/f2sdram_dmac_subsys/f2sdram_dmac_subsys_msgdma_write.ip
-set_global_assignment -name IP_FILE ip/f2sdram_dmac_subsys/f2sdram_dmac_subsys_msgdma_to_ocm.ip
-set_global_assignment -name IP_FILE ip/f2sdram_dmac_subsys/f2sdram_dmac_subsys_read_descriptor_ocm.ip
-set_global_assignment -name IP_FILE ip/f2sdram_dmac_subsys/f2sdram_dmac_subsys_write_descriptor_ocm.ip
-set_global_assignment -name QSYS_FILE f2sdram_dmac_subsys.qsys
+set_global_assignment -name VDS_FILE src/vds/f2sdram_dmac_subsys/f2sdram_dmac_subsys.vds -tag "vds::f2sdram_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2sdram_dmac_subsys/ip/f2sdram_dmac_subsys_clock_bridge.ip -tag "vds::f2sdram_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2sdram_dmac_subsys/ip/f2sdram_dmac_subsys_dmac_config.ip -tag "vds::f2sdram_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2sdram_dmac_subsys/ip/f2sdram_dmac_subsys_msgdma_read.ip -tag "vds::f2sdram_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2sdram_dmac_subsys/ip/f2sdram_dmac_subsys_msgdma_to_f2sdram.ip -tag "vds::f2sdram_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2sdram_dmac_subsys/ip/f2sdram_dmac_subsys_msgdma_to_ocm.ip -tag "vds::f2sdram_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2sdram_dmac_subsys/ip/f2sdram_dmac_subsys_msgdma_write.ip -tag "vds::f2sdram_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2sdram_dmac_subsys/ip/f2sdram_dmac_subsys_read_descriptor_ocm.ip -tag "vds::f2sdram_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2sdram_dmac_subsys/ip/f2sdram_dmac_subsys_reset_bridge.ip -tag "vds::f2sdram_dmac_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/f2sdram_dmac_subsys/ip/f2sdram_dmac_subsys_write_descriptor_ocm.ip -tag "vds::f2sdram_dmac_subsys"
 
-set_global_assignment -name IP_FILE ip/dm_fab_subsys/fab_h2f_clock.ip
-set_global_assignment -name IP_FILE ip/dm_fab_subsys/fab_lwh2f_clock.ip
-set_global_assignment -name IP_FILE ip/dm_fab_subsys/fab_f2h_clock.ip
-set_global_assignment -name IP_FILE ip/dm_fab_subsys/fab_f2sdram_clock.ip
-set_global_assignment -name IP_FILE ip/dm_fab_subsys/fab_h2f_reset.ip
-set_global_assignment -name IP_FILE ip/dm_fab_subsys/fab_lwh2f_reset.ip
-set_global_assignment -name IP_FILE ip/dm_fab_subsys/fab_f2h_reset.ip
-set_global_assignment -name IP_FILE ip/dm_fab_subsys/fab_f2sdram_reset.ip
-set_global_assignment -name IP_FILE ip/dm_fab_subsys/h2f_axi_bridge.ip
-set_global_assignment -name IP_FILE ip/dm_fab_subsys/ace5lite_cache_coherency_translator.ip
-set_global_assignment -name IP_FILE ip/dm_fab_subsys/lwh2f_axi_bridge.ip
-set_global_assignment -name IP_FILE ip/dm_fab_subsys/f2sdram_adapter.ip
-set_global_assignment -name IP_FILE ip/dm_fab_subsys/dm_fab_subsys_pmon_h2f.ip
-set_global_assignment -name IP_FILE ip/dm_fab_subsys/dm_fab_subsys_pmon_lwh2f.ip
-set_global_assignment -name IP_FILE ip/dm_fab_subsys/dm_fab_subsys_pmon_f2h.ip
-set_global_assignment -name IP_FILE ip/dm_fab_subsys/dm_fab_subsys_pmon_f2sdram.ip
-set_global_assignment -name IP_FILE ip/dm_fab_subsys/sld_jtag_bridge_host.ip
-set_global_assignment -name IP_FILE ip/dm_fab_subsys/dm_fab_subsys_ocm_a.ip
-set_global_assignment -name IP_FILE ip/dm_fab_subsys/dm_fab_subsys_ocm_b.ip
-set_global_assignment -name IP_FILE ip/dm_fab_subsys/dm_fab_subsys_ocm_c.ip
-set_global_assignment -name IP_FILE ip/dm_fab_subsys/dm_fab_subsys_ocm_d.ip
-set_global_assignment -name IP_FILE ip/dm_fab_subsys/configuration_reset_release_to_debug_logic.ip
-set_global_assignment -name QSYS_FILE dm_fab_subsys.qsys
+set_global_assignment -name VDS_FILE src/vds/shell_subsys/shell_subsys.vds -tag "vds::shell_subsys"
+set_global_assignment -name IP_FILE src/ip/sys_pll.ip
+set_global_assignment -name IP_FILE src/ip/user_rst_clkgate.ip
+set_global_assignment -name VDS_IP_FILE src/vds/shell_subsys/ip/clks_and_rsts.ip -tag "vds::shell_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/shell_subsys/ip/gts_reset_sequencer.ip -tag "vds::shell_subsys"
 
-set_global_assignment -name IP_FILE ip/datamover_top/usbpr_clock.ip
-set_global_assignment -name IP_FILE ip/datamover_top/h2f_clock.ip
-set_global_assignment -name IP_FILE ip/datamover_top/lwh2f_clock.ip
-set_global_assignment -name IP_FILE ip/datamover_top/f2h_clock.ip
-set_global_assignment -name IP_FILE ip/datamover_top/f2sdram_clock.ip
-set_global_assignment -name IP_FILE ip/datamover_top/usbpr_reset.ip
-set_global_assignment -name IP_FILE ip/datamover_top/h2f_reset.ip
-set_global_assignment -name IP_FILE ip/datamover_top/lwh2f_reset.ip
-set_global_assignment -name IP_FILE ip/datamover_top/f2h_reset.ip
-set_global_assignment -name IP_FILE ip/datamover_top/f2sdram_reset.ip
-set_global_assignment -name IP_FILE ip/datamover_top/sld_jtag_bridge_agent.ip
-set_global_assignment -name QSYS_FILE datamover_top.qsys
-
+set_global_assignment -name VDS_FILE src/vds/hps_subsys/hps_subsys.vds -tag "vds::hps_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/hps_subsys/ip/agilex_hps.ip -tag "vds::hps_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/hps_subsys/ip/hps_subsys_emif_io96b_ecc_hps.ip -tag "vds::hps_subsys"
 
 # Variant RTL source files
 set_global_assignment -name SYSTEMVERILOG_FILE datamover.sv

@@ -138,7 +138,7 @@
 // CCA Control and Status Register (CSR) Offsets
 //
 // Register map for the Cache Coherent Accelerator CSR block, defined in
-// cca_accel_csr.sv. All offsets are relative to CCA_BASE.
+// accel_csr.sv. All offsets are relative to CCA_BASE.
 //
 // Register Access:
 //   - ro: Read-only

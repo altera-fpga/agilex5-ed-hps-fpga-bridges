@@ -47,19 +47,19 @@ add_fileset_file clocks_and_resets.sv SYSTEM_VERILOG PATH ../src/clocks_and_rese
 
 
 # 
-# connection point fpga_clk_100
+# connection point fpga_clk
 # 
-add_interface fpga_clk_100 clock end
-set_interface_property fpga_clk_100 ENABLED true
-set_interface_property fpga_clk_100 EXPORT_OF ""
-set_interface_property fpga_clk_100 PORT_NAME_MAP ""
-set_interface_property fpga_clk_100 CMSIS_SVD_VARIABLES ""
-set_interface_property fpga_clk_100 SVD_ADDRESS_GROUP ""
-set_interface_property fpga_clk_100 IPXACT_REGISTER_MAP_VARIABLES ""
-set_interface_property fpga_clk_100 SV_INTERFACE_TYPE ""
-set_interface_property fpga_clk_100 SV_INTERFACE_MODPORT_TYPE ""
+add_interface fpga_clk clock end
+set_interface_property fpga_clk ENABLED true
+set_interface_property fpga_clk EXPORT_OF ""
+set_interface_property fpga_clk PORT_NAME_MAP ""
+set_interface_property fpga_clk CMSIS_SVD_VARIABLES ""
+set_interface_property fpga_clk SVD_ADDRESS_GROUP ""
+set_interface_property fpga_clk IPXACT_REGISTER_MAP_VARIABLES ""
+set_interface_property fpga_clk SV_INTERFACE_TYPE ""
+set_interface_property fpga_clk SV_INTERFACE_MODPORT_TYPE ""
 
-add_interface_port fpga_clk_100 fpga_clk_100 clk Input 1
+add_interface_port fpga_clk fpga_clk clk Input 1
 
 
 # 
@@ -98,7 +98,7 @@ set_interface_property h2f_reset_in SV_INTERFACE_MODPORT_TYPE ""
 add_interface_port h2f_reset_in h2f_reset_in reset Input 1
 
 
-# 
+#
 # connection point lwh2f_clock
 # 
 add_interface lwh2f_clock clock start
