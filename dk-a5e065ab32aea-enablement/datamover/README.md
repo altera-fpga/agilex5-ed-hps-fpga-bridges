@@ -11,7 +11,7 @@ The design uses HPS First configuration mode and boots from Arm Cortex-A55 core 
 ## Project Details
 
 - **Family**: Agilex 5 E-Series
-- **Quartus Version**: 26.3
+- **Quartus Version**: 26.3.1
 - **Development Kit**: Agilex 5 FPGA E-Series 065A Premium Development Kit DK-A5E065AB32AEA
 - **Device Part**: A5ED065AB32AE1V
 - **Category**: HPS
@@ -55,8 +55,6 @@ Each of the four OCMs in the FPGA fabric serves as the endpoint for H2F (OCM A),
 ## Performance Monitor IP
 
 A PMON IP is integrated into a fabric-HPS data bridge interface as a pass-through connection to monitor the performance metrics of data flow between FPGA fabric and memory. This design example instantiates 4 PMON modules – one for each fabric-HPS data bridge – and focuses on read/write efficiencies, read/write latencies, and throughput for each data bridge. During data collection, outputs are transferred over to the remote System Console on user’s host machine via JTAG connection.
-
-The sample PMON script in pmon/datamover_pmon.tcl captures "Basic Efficiency", which set metrics for Read efficiency, Write efficiency, and Average Data transactions per cycle of the AXI4 Interface. A different metric can be configured by changing "pmon_set_all basic_eff". Different metrics and their descriptions are available here: https://docs.altera.com/r/docs/817760/25.1.1/performance-monitor-fpga-ip-user-guide-agilextm-3-agilextm-5-and-agilextm-7-fpgas/performance-monitor-pmon-library-functions
 
 # Hardware build
 

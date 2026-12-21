@@ -4,14 +4,10 @@ set -e
 
 RBF_FILE=$1
 BOOT_SOURCE=$2
-XEN_BUILD=${XEN_BUILD:-0}
 
 echo "Yocto Linux Build Script"
 echo "RBF File: $RBF_FILE"
 echo "Boot Source: $BOOT_SOURCE"
-if [ "$XEN_BUILD" = "1" ]; then
-    echo "XEN Hypervisor: ENABLED"
-fi
 
 if [ ! -f "$RBF_FILE" ]; then
     echo "Error: RBF file not found at $RBF_FILE"
@@ -23,9 +19,6 @@ if [ "$BOOT_SOURCE" != "sd" ] && [ "$BOOT_SOURCE" != "qspi" ] && [ "$BOOT_SOURCE
     echo "Error: Boot source must be 'sd', 'qspi', 'emmc', or 'nand'"
     echo "Usage: $0 <RBF_FILE> <BOOT_SOURCE>"
     echo "  BOOT_SOURCE: 'sd', 'qspi', 'emmc', or 'nand'"
-    echo ""
-    echo "Optional: Set XEN_BUILD=1 to enable XEN hypervisor (SD boot only)"
-    echo "  Usage: XEN_BUILD=1 $0 <RBF_FILE> sd"
     exit 1
 fi
 
@@ -78,27 +71,12 @@ source venv/bin/activate
 # Set the umask to ensure files are created with the correct permissions
 umask 022
 
-# Validate XEN_BUILD is only used with SD boot
-if [ "$XEN_BUILD" = "1" ] && [ "$BOOT_SOURCE" != "sd" ]; then
-    echo "Error: XEN hypervisor is only supported with SD boot source"
-    echo "Cannot use XEN_BUILD=1 with boot source: $BOOT_SOURCE"
-    exit 1
-fi
-
 if [ "$BOOT_SOURCE" = "sd" ] || [ "$BOOT_SOURCE" = "emmc" ]; then
-    if [ "$XEN_BUILD" = "1" ]; then
-        echo "Preparing to sync layers and parse recipes (XEN build)"
-        kas shell kas.yml:xen_enable.yml -c "bitbake -p"
+    echo "Preparing to sync layers and parse recipes"
+    kas shell kas.yml -c "bitbake -p"
 
-        echo "Preparing to build XEN"
-        kas shell kas.yml:xen_enable.yml -c "bitbake xen-image-minimal console-image-minimal gsrd-console-image 2>&1"
-    else
-        echo "Preparing to sync layers and parse recipes"
-        kas shell kas.yml -c "bitbake -p"
-
-        echo "Preparing to build"
-        kas shell kas.yml -c "bitbake console-image-minimal gsrd-console-image"
-    fi
+    echo "Preparing to build"
+    kas shell kas.yml -c "bitbake console-image-minimal gsrd-console-image"
 elif [ "$BOOT_SOURCE" = "nand" ]; then
     echo "Preparing to sync layers and parse recipes"
     kas shell kas.yml -c "bitbake -p"

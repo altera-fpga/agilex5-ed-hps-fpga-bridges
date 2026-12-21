@@ -31,16 +31,16 @@ Setup:
 4. Interrupt service routine (ISR) function is registered
 
 For READ Operations (SDRAM -> OCM):
-1. Fabric DMA controller reads a 524288-byte data block from source buffer in SDRAM
-2. Fabric DMA controller writes the 524288-byte data block to OCM
-3. Fabric DMA prefetcher automatically issues new block transfers and repeats Step 1 and 2 for all 524288-byte data blocks in the SDRAM buffer until all data is read to OCM. The last descriptor in the prefetcher list enables interrupts to indicate transfer completion
+1. Fabric DMA controller reads a 65536-byte data block from source buffer in SDRAM
+2. Fabric DMA controller writes the 65536-byte data block to OCM
+3. Fabric DMA prefetcher automatically issues new block transfers and repeats Step 1 and 2 for all 65536-byte data blocks in the SDRAM buffer until all data is read to OCM. The last descriptor in the prefetcher list enables interrupts to indicate transfer completion
 4. Software loops steps 1-3 for 10 seconds to calculate read bandwidth
 
 See more in the `f2h_read_task.c` and `f2sdram_read_task.c` files.
 
 For WRITE operations (OCM -> SDRAM):
-1. Fabric DMA controller reads the 524288-byte data block from OCM
-2. Fabric DMA controller writes the 524288-byte data block to destination buffer in SDRAM
+1. Fabric DMA controller reads the 65536-byte data block from OCM
+2. Fabric DMA controller writes the 65536-byte data block to destination buffer in SDRAM
 3. Fabric DMA controller automatically issues new block transfers and repeats Step 1 and 2 until the SDRAM buffer is full. The last descriptor in the prefetcher list enables interrupts to indicate transfer completion
 4. Software loops steps 1-3 for 10 seconds to calculate write bandwidth
   

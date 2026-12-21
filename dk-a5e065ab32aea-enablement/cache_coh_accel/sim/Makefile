@@ -55,8 +55,8 @@ SRC_DIR := $(DESIGN_ROOT_DIR)/src
 
 RTL_FILES += \
 	timescale_top.sv \
-	$(SRC_DIR)/cca_accel_core.sv \
-	$(SRC_DIR)/cca_accel_csr.sv
+	$(SRC_DIR)/accel_core.sv \
+	$(SRC_DIR)/accel_csr.sv
 
 TB_FILES = \
 	sim_top.sv \

@@ -14,7 +14,7 @@
 
 module clocks_and_resets (
     // FPGA fabric Clock
-    input  wire fpga_clk_100,
+    input  wire fpga_clk,
     // External FPGA reset
     input  wire fpga_reset_n,
     // HPS to FPGA reset signal
@@ -67,7 +67,7 @@ module clocks_and_resets (
     // Reset the PLL based on nINIT_DONE
     wire pll_locked;
     sys_pll u_sys_pll (
-        .refclk  (fpga_clk_100),
+        .refclk  (fpga_clk),
         .locked  (pll_locked),
         .rst     (pll_reset),
         .outclk_0(pll_clk_usbpr),
