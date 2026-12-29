@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.5...3.28)
 
 # FreeRTOS config
+set(SOC AGILEX5 CACHE STRING "Target SoC" FORCE)
 set(PFG_QSPI "null" CACHE STRING "PFG path")
 set(SOF_PATH "null" CACHE STRING "SOF File path")
 set(FREERTOS_FATFS n)
@@ -14,7 +15,7 @@ include(FetchContent)
 FetchContent_Declare(
     freertos
     GIT_REPOSITORY https://github.com/altera-fpga/freertos-socfpga
-    GIT_TAG QPDS26.3_REL_BASELINE_PR
+    GIT_TAG QPDS26.3.1_REL_BASELINE_PR
 )
 FetchContent_MakeAvailable(freertos)
 FetchContent_GetProperties(freertos)

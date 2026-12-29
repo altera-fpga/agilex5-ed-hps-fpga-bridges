@@ -24,7 +24,7 @@
 # -------------------------------------------------------------------------- #
 # Quartus version assignments
 set_global_assignment -name ORIGINAL_QUARTUS_VERSION 24.3.0
-set_global_assignment -name LAST_QUARTUS_VERSION "26.1.0 Pro Edition"
+set_global_assignment -name LAST_QUARTUS_VERSION "26.3.1 Pro Edition"
 
 # Device properties
 set_global_assignment -name FAMILY "Agilex 5"
@@ -87,15 +87,15 @@ set_global_assignment -name USE_CHECKSUM_AS_USERCODE OFF
 set_global_assignment -name NUMBER_OF_SLAVE_DEVICE 2
 
 # Variant IP source files
-set_global_assignment -name IP_FILE ip/cache_coh_accel_subsys/cache_coh_accel_subsys_reset_bridge_0.ip
-set_global_assignment -name IP_FILE ip/cache_coh_accel_subsys/cache_coh_accel_subsys_clock_bridge_0.ip
-set_global_assignment -name IP_FILE ip/cache_coh_accel_subsys/cache_coh_accel_subsys_msgdma_1.ip
-set_global_assignment -name IP_FILE ip/cache_coh_accel_subsys/cache_coh_accel_subsys_msgdma_0.ip
-set_global_assignment -name IP_FILE ip/cache_coh_accel_subsys/cache_coh_accel_subsys_mm_bridge_0.ip
-set_global_assignment -name IP_FILE ip/cache_coh_accel_subsys/cache_coh_accel_subsys_intel_onchip_memory_0.ip
-set_global_assignment -name IP_FILE ip/cache_coh_accel_subsys/cache_coh_accel_subsys_fpga2hps_msgdma2axi4.ip
-set_global_assignment -name IP_FILE ip/cache_coh_accel_subsys/cache_coh_accel_subsys_cca_accel_top_0.ip
-set_global_assignment -name QSYS_FILE cache_coh_accel_subsys.qsys
+set_global_assignment -name IP_FILE ip/cca_subsys/cca_subsys_reset_bridge_0.ip
+set_global_assignment -name IP_FILE ip/cca_subsys/cca_subsys_clock_bridge_0.ip
+set_global_assignment -name IP_FILE ip/cca_subsys/cca_subsys_msgdma_1.ip
+set_global_assignment -name IP_FILE ip/cca_subsys/cca_subsys_msgdma_0.ip
+set_global_assignment -name IP_FILE ip/cca_subsys/cca_subsys_mm_bridge_0.ip
+set_global_assignment -name IP_FILE ip/cca_subsys/cca_subsys_intel_onchip_memory_0.ip
+set_global_assignment -name IP_FILE ip/cca_subsys/cca_subsys_fpga2hps_msgdma2axi4.ip
+set_global_assignment -name IP_FILE ip/cca_subsys/cca_subsys_accel_top_0.ip
+set_global_assignment -name QSYS_FILE cca_subsys.qsys
 set_global_assignment -name IP_FILE ip/tb/tb_clock_in.ip
 set_global_assignment -name IP_FILE ip/tb/tb_reset_in.ip
 set_global_assignment -name IP_FILE ip/tb/tb_intel_niosv_m_0.ip
@@ -109,6 +109,6 @@ set_global_assignment -name QSYS_FILE cache_coh_top.qsys
 
 # Variant RTL source files
 set_global_assignment -name SYSTEMVERILOG_FILE src/fpga2hps_msgdma2axi4.sv
-set_global_assignment -name SYSTEMVERILOG_FILE src/cca_accel_csr.sv
-set_global_assignment -name SYSTEMVERILOG_FILE src/cca_accel_core.sv
-set_global_assignment -name SYSTEMVERILOG_FILE src/cca_accel_top.sv
+set_global_assignment -name SYSTEMVERILOG_FILE src/accel_csr.sv
+set_global_assignment -name SYSTEMVERILOG_FILE src/accel_core.sv
+set_global_assignment -name SYSTEMVERILOG_FILE src/accel_top.sv

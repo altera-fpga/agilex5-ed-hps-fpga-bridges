@@ -99,37 +99,111 @@ add_interface_port h2f_reset_in h2f_reset_in reset Input 1
 
 
 # 
-# connection point system_clock
+# connection point f2h_clock
 # 
-add_interface system_clock clock start
-set_interface_property system_clock associatedDirectClock ""
-set_interface_property system_clock ENABLED true
-set_interface_property system_clock EXPORT_OF ""
-set_interface_property system_clock PORT_NAME_MAP ""
-set_interface_property system_clock CMSIS_SVD_VARIABLES ""
-set_interface_property system_clock SVD_ADDRESS_GROUP ""
-set_interface_property system_clock IPXACT_REGISTER_MAP_VARIABLES ""
-set_interface_property system_clock SV_INTERFACE_TYPE ""
-set_interface_property system_clock SV_INTERFACE_MODPORT_TYPE ""
+add_interface f2h_clock clock start
+set_interface_property f2h_clock associatedDirectClock ""
+set_interface_property f2h_clock ENABLED true
+set_interface_property f2h_clock EXPORT_OF ""
+set_interface_property f2h_clock PORT_NAME_MAP ""
+set_interface_property f2h_clock CMSIS_SVD_VARIABLES ""
+set_interface_property f2h_clock SVD_ADDRESS_GROUP ""
+set_interface_property f2h_clock IPXACT_REGISTER_MAP_VARIABLES ""
+set_interface_property f2h_clock SV_INTERFACE_TYPE ""
+set_interface_property f2h_clock SV_INTERFACE_MODPORT_TYPE ""
 
-add_interface_port system_clock system_clock clk Output 1
+add_interface_port f2h_clock f2h_clock clk Output 1
 
 
 # 
-# connection point system_reset_n
+# connection point f2h_reset_n
 # 
-add_interface system_reset_n reset start
-set_interface_property system_reset_n associatedClock system_clock
-set_interface_property system_reset_n associatedDirectReset ""
-set_interface_property system_reset_n associatedResetSinks h2f_reset_in
-set_interface_property system_reset_n synchronousEdges DEASSERT
-set_interface_property system_reset_n ENABLED true
-set_interface_property system_reset_n EXPORT_OF ""
-set_interface_property system_reset_n PORT_NAME_MAP ""
-set_interface_property system_reset_n CMSIS_SVD_VARIABLES ""
-set_interface_property system_reset_n SVD_ADDRESS_GROUP ""
-set_interface_property system_reset_n IPXACT_REGISTER_MAP_VARIABLES ""
-set_interface_property system_reset_n SV_INTERFACE_TYPE ""
-set_interface_property system_reset_n SV_INTERFACE_MODPORT_TYPE ""
+add_interface f2h_reset_n reset start
+set_interface_property f2h_reset_n associatedClock f2h_clock
+set_interface_property f2h_reset_n associatedDirectReset ""
+set_interface_property f2h_reset_n associatedResetSinks h2f_reset_in
+set_interface_property f2h_reset_n synchronousEdges DEASSERT
+set_interface_property f2h_reset_n ENABLED true
+set_interface_property f2h_reset_n EXPORT_OF ""
+set_interface_property f2h_reset_n PORT_NAME_MAP ""
+set_interface_property f2h_reset_n CMSIS_SVD_VARIABLES ""
+set_interface_property f2h_reset_n SVD_ADDRESS_GROUP ""
+set_interface_property f2h_reset_n IPXACT_REGISTER_MAP_VARIABLES ""
+set_interface_property f2h_reset_n SV_INTERFACE_TYPE ""
+set_interface_property f2h_reset_n SV_INTERFACE_MODPORT_TYPE ""
 
-add_interface_port system_reset_n system_reset_n reset_n Output 1
+add_interface_port f2h_reset_n f2h_reset_n reset_n Output 1
+
+
+# 
+# connection point lwh2f_clock
+# 
+add_interface lwh2f_clock clock start
+set_interface_property lwh2f_clock associatedDirectClock ""
+set_interface_property lwh2f_clock ENABLED true
+set_interface_property lwh2f_clock EXPORT_OF ""
+set_interface_property lwh2f_clock PORT_NAME_MAP ""
+set_interface_property lwh2f_clock CMSIS_SVD_VARIABLES ""
+set_interface_property lwh2f_clock SVD_ADDRESS_GROUP ""
+set_interface_property lwh2f_clock IPXACT_REGISTER_MAP_VARIABLES ""
+set_interface_property lwh2f_clock SV_INTERFACE_TYPE ""
+set_interface_property lwh2f_clock SV_INTERFACE_MODPORT_TYPE ""
+
+add_interface_port lwh2f_clock lwh2f_clock clk Output 1
+
+
+# 
+# connection point lwh2f_reset_n
+# 
+add_interface lwh2f_reset_n reset start
+set_interface_property lwh2f_reset_n associatedClock lwh2f_clock
+set_interface_property lwh2f_reset_n associatedDirectReset ""
+set_interface_property lwh2f_reset_n associatedResetSinks h2f_reset_in
+set_interface_property lwh2f_reset_n synchronousEdges DEASSERT
+set_interface_property lwh2f_reset_n ENABLED true
+set_interface_property lwh2f_reset_n EXPORT_OF ""
+set_interface_property lwh2f_reset_n PORT_NAME_MAP ""
+set_interface_property lwh2f_reset_n CMSIS_SVD_VARIABLES ""
+set_interface_property lwh2f_reset_n SVD_ADDRESS_GROUP ""
+set_interface_property lwh2f_reset_n IPXACT_REGISTER_MAP_VARIABLES ""
+set_interface_property lwh2f_reset_n SV_INTERFACE_TYPE ""
+set_interface_property lwh2f_reset_n SV_INTERFACE_MODPORT_TYPE ""
+
+add_interface_port lwh2f_reset_n lwh2f_reset_n reset_n Output 1
+
+
+# 
+# connection point clock_100
+# 
+add_interface clock_100 clock start
+set_interface_property clock_100 associatedDirectClock ""
+set_interface_property clock_100 ENABLED true
+set_interface_property clock_100 EXPORT_OF ""
+set_interface_property clock_100 PORT_NAME_MAP ""
+set_interface_property clock_100 CMSIS_SVD_VARIABLES ""
+set_interface_property clock_100 SVD_ADDRESS_GROUP ""
+set_interface_property clock_100 IPXACT_REGISTER_MAP_VARIABLES ""
+set_interface_property clock_100 SV_INTERFACE_TYPE ""
+set_interface_property clock_100 SV_INTERFACE_MODPORT_TYPE ""
+
+add_interface_port clock_100 clock_100 clk Output 1
+
+
+# 
+# connection point reset_100_n
+# 
+add_interface reset_100_n reset start
+set_interface_property reset_100_n associatedClock clock_100
+set_interface_property reset_100_n associatedDirectReset ""
+set_interface_property reset_100_n associatedResetSinks h2f_reset_in
+set_interface_property reset_100_n synchronousEdges DEASSERT
+set_interface_property reset_100_n ENABLED true
+set_interface_property reset_100_n EXPORT_OF ""
+set_interface_property reset_100_n PORT_NAME_MAP ""
+set_interface_property reset_100_n CMSIS_SVD_VARIABLES ""
+set_interface_property reset_100_n SVD_ADDRESS_GROUP ""
+set_interface_property reset_100_n IPXACT_REGISTER_MAP_VARIABLES ""
+set_interface_property reset_100_n SV_INTERFACE_TYPE ""
+set_interface_property reset_100_n SV_INTERFACE_MODPORT_TYPE ""
+
+add_interface_port reset_100_n reset_100_n reset_n Output 1

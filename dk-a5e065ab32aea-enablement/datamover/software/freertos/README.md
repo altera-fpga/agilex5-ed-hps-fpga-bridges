@@ -28,7 +28,7 @@ example design uses QSPI boot. Following is the top level view of the FreeRTOS f
 
 ## Pre-Requisite
 - **QUARTUS ToolKit**
-Ensure you have Altera Quartus Prime 26.3 correctly configured in your environment
+Ensure you have Altera Quartus Prime 26.3.1 correctly configured in your environment
 
 - **Hardware Design**
 Ensure that the SOF file for your hardware design is successfully generated (ie. datamover/output_files/datamover.sof)

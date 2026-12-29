@@ -19,7 +19,7 @@
 #define ERROR(fmt, ...) printf("ERROR: " fmt "\n", ##__VA_ARGS__)
 
 #define NUM_BLOCKS 40
-#define OCM_SIZE 4096 // 4 KB -- intel_onchip_memory_0 (cache_coh_accel_subsys.qsys)
+#define OCM_SIZE 4096 // 4 KB -- intel_onchip_memory_0 (cca_subsys.qsys)
 
 #define TEN_SECONDS 10
 

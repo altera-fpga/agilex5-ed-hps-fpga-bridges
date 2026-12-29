@@ -1,0 +1,35 @@
+# # File gsaved with Nlview 7.9.1 2025-07-03 36fdeb9b55 VDI=45 GEI=38 GUI=QT:6.8.8
+#  -beautify -flagsFH
+preplace port u_clock_in_clk -pg 1 -lvl 0 -x 0 -y 270
+preplace port u_reset_in_reset -pg 1 -lvl 0 -x 0 -y 310
+preplace port INTF_GUI_PREFIX_u_msgdma2axi4_m0 -pg 1 -lvl 8 -x 1670 -y 240
+preplace port INTF_GUI_PREFIX_u_msgdma_config_s0 -pg 1 -lvl 0 -x 0 -y 210
+preplace port INTF_GUI_PREFIX_u_msgdma_read_csr_irq -pg 1 -lvl 8 -x 1670 -y 150
+preplace port INTF_GUI_PREFIX_u_msgdma_write_csr_irq -pg 1 -lvl 8 -x 1670 -y 310
+preplace inst u_accel_top -pg 1 -lvl 5 -x 930 -y 300 -defaultsFH
+preplace inst u_clock -pg 1 -lvl 1 -x 40 -y 270 -defaultsFH
+preplace inst u_descriptor_ocm -pg 1 -lvl 7 -x 1510 -y 80 -defaultsFH
+preplace inst u_msgdma2axi4 -pg 1 -lvl 7 -x 1510 -y 240 -defaultsFH
+preplace inst u_msgdma_config -pg 1 -lvl 3 -x 400 -y 190 -defaultsFH
+preplace inst u_msgdma_read -pg 1 -lvl 4 -x 650 -y 150 -defaultsFH
+preplace inst u_msgdma_write -pg 1 -lvl 6 -x 1160 -y 270 -defaultsFH
+preplace inst u_reset -pg 1 -lvl 2 -x 170 -y 300 -defaultsFH
+preplace netloc u_msgdma_write.csr_irq 1 6 2 1350J 310 NJ
+preplace netloc u_msgdma_read.csr_irq 1 4 4 NJ 150 NJ 150 NJ 150 NJ
+preplace netloc u_msgdma_config_s0 1 0 3 NJ 210 NJ 210 NJ
+preplace netloc u_msgdma2axi4.m0 1 7 1 NJ 240
+preplace netloc u_msgdma_read.st_source 1 4 1 860 190n
+preplace netloc u_accel_top.avst_source 1 5 1 1060 300n
+preplace netloc u_msgdma_write.mm_write 1 6 1 1410 270n
+preplace netloc u_msgdma_read.mm_read 1 4 3 NJ 170 NJ 170 1390
+preplace netloc u_msgdma_config.m0 1 3 4 610 280 840 370 1080 70 NJ
+preplace netloc u_msgdma_read.descriptor_read_master 1 4 3 860 130 NJ 130 1370
+preplace netloc u_reset_in_reset 1 0 2 NJ 310 NJ
+preplace netloc u_clock_in_clk 1 0 1 NJ 270
+preplace netloc u_reset.out_reset 1 2 5 290 250 570 250 900 210 1120 110 1350
+preplace netloc u_clock.out_clk 1 1 6 140 190 270 110 590 230 880 190 1100 50 1410
+levelinfo -pg 1 0 40 170 400 650 930 1160 1510 1670
+pagesize -pg 1 -db -bbox -sgen -160 0 1850 380
+show
+zoom 1.84524
+scrollpos 229 -189

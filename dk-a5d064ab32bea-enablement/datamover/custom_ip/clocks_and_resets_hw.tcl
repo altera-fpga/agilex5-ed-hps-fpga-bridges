@@ -1,6 +1,6 @@
 #
 # SPDX-License-Identifier: MIT-0
-# SPDX-FileCopyrightText: Copyright (C) 2025 Altera Corporation
+# SPDX-FileCopyrightText: Copyright (C) 2026 Altera Corporation
 #
 
 # 
@@ -98,6 +98,43 @@ set_interface_property h2f_reset_in SV_INTERFACE_MODPORT_TYPE ""
 add_interface_port h2f_reset_in h2f_reset_in reset Input 1
 
 
+#
+# connection point lwh2f_clock
+# 
+add_interface lwh2f_clock clock start
+set_interface_property lwh2f_clock associatedDirectClock ""
+set_interface_property lwh2f_clock ENABLED true
+set_interface_property lwh2f_clock EXPORT_OF ""
+set_interface_property lwh2f_clock PORT_NAME_MAP ""
+set_interface_property lwh2f_clock CMSIS_SVD_VARIABLES ""
+set_interface_property lwh2f_clock SVD_ADDRESS_GROUP ""
+set_interface_property lwh2f_clock IPXACT_REGISTER_MAP_VARIABLES ""
+set_interface_property lwh2f_clock SV_INTERFACE_TYPE ""
+set_interface_property lwh2f_clock SV_INTERFACE_MODPORT_TYPE ""
+
+add_interface_port lwh2f_clock lwh2f_clock clk Output 1
+
+
+# 
+# connection point lwh2f_reset_n
+# 
+add_interface lwh2f_reset_n reset start
+set_interface_property lwh2f_reset_n associatedClock lwh2f_clock
+set_interface_property lwh2f_reset_n associatedDirectReset ""
+set_interface_property lwh2f_reset_n associatedResetSinks h2f_reset_in
+set_interface_property lwh2f_reset_n synchronousEdges DEASSERT
+set_interface_property lwh2f_reset_n ENABLED true
+set_interface_property lwh2f_reset_n EXPORT_OF ""
+set_interface_property lwh2f_reset_n PORT_NAME_MAP ""
+set_interface_property lwh2f_reset_n CMSIS_SVD_VARIABLES ""
+set_interface_property lwh2f_reset_n SVD_ADDRESS_GROUP ""
+set_interface_property lwh2f_reset_n IPXACT_REGISTER_MAP_VARIABLES ""
+set_interface_property lwh2f_reset_n SV_INTERFACE_TYPE ""
+set_interface_property lwh2f_reset_n SV_INTERFACE_MODPORT_TYPE ""
+
+add_interface_port lwh2f_reset_n lwh2f_reset_n reset_n Output 1
+
+
 # 
 # connection point usbpr_clock
 # 
@@ -170,43 +207,6 @@ set_interface_property h2f_reset_n SV_INTERFACE_TYPE ""
 set_interface_property h2f_reset_n SV_INTERFACE_MODPORT_TYPE ""
 
 add_interface_port h2f_reset_n h2f_reset_n reset_n Output 1
-
-
-# 
-# connection point lwh2f_clock
-# 
-add_interface lwh2f_clock clock start
-set_interface_property lwh2f_clock associatedDirectClock ""
-set_interface_property lwh2f_clock ENABLED true
-set_interface_property lwh2f_clock EXPORT_OF ""
-set_interface_property lwh2f_clock PORT_NAME_MAP ""
-set_interface_property lwh2f_clock CMSIS_SVD_VARIABLES ""
-set_interface_property lwh2f_clock SVD_ADDRESS_GROUP ""
-set_interface_property lwh2f_clock IPXACT_REGISTER_MAP_VARIABLES ""
-set_interface_property lwh2f_clock SV_INTERFACE_TYPE ""
-set_interface_property lwh2f_clock SV_INTERFACE_MODPORT_TYPE ""
-
-add_interface_port lwh2f_clock lwh2f_clock clk Output 1
-
-
-# 
-# connection point lwh2f_reset_n
-# 
-add_interface lwh2f_reset_n reset start
-set_interface_property lwh2f_reset_n associatedClock lwh2f_clock
-set_interface_property lwh2f_reset_n associatedDirectReset ""
-set_interface_property lwh2f_reset_n associatedResetSinks h2f_reset_in
-set_interface_property lwh2f_reset_n synchronousEdges DEASSERT
-set_interface_property lwh2f_reset_n ENABLED true
-set_interface_property lwh2f_reset_n EXPORT_OF ""
-set_interface_property lwh2f_reset_n PORT_NAME_MAP ""
-set_interface_property lwh2f_reset_n CMSIS_SVD_VARIABLES ""
-set_interface_property lwh2f_reset_n SVD_ADDRESS_GROUP ""
-set_interface_property lwh2f_reset_n IPXACT_REGISTER_MAP_VARIABLES ""
-set_interface_property lwh2f_reset_n SV_INTERFACE_TYPE ""
-set_interface_property lwh2f_reset_n SV_INTERFACE_MODPORT_TYPE ""
-
-add_interface_port lwh2f_reset_n lwh2f_reset_n reset_n Output 1
 
 
 # 

@@ -26,19 +26,23 @@ Cache Coherent Accelerator Example Design for Agilex 5 FPGA E-Series 065A Premiu
 ## Project Details
 
 - **Family**: Agilex 5 E-Series
-- **Quartus Version**: 26.3
+- **Quartus Version**: 26.3.1
 - **Development Kit**: Agilex 5 FPGA E-Series 065A Premium Development Kit DK-A5E065AB32AEA
 - **Device Part**: A5ED065AB32AE1V
 - **Category**: HPS
 - **Source**: Quartus Prime Pro
 - **URL**: https://github.com/altera-fpga/agilex5-ed-hps-fpga-bridges
 - **Design Package**: dk-a5e065ab32aea-enablement-cache_coh_accel.zip
-- **Documentations**: https://altera-fpga.github.io/latest/embedded-designs/agilex-5/e-series/premium/gsrd/ug-gsrd-agx5e-premium/
+- **Documentations**: 
+   - https://altera-fpga.github.io/latest/embedded-designs/agilex-5/e-series/premium-065a/cca-example/ug-cca-example-linux-ag5e-premium-065a/
+   - https://altera-fpga.github.io/latest/embedded-designs/agilex-5/e-series/premium-065a/cca-example/ug-cca-example-freeRTOS-ag5e-premium-065a/
 
 ## Documentations
 
 - **Title**: Cache Coherent Accelerator Documentation for the Agilex 5 E-Series Premium Development Kit
-**URL**: https://altera-fpga.github.io/latest/embedded-designs/agilex-5/e-series/premium/gsrd/ug-gsrd-agx5e-premium/
+- **URL**: 
+   - https://altera-fpga.github.io/latest/embedded-designs/agilex-5/e-series/premium-065a/cca-example/ug-cca-example-linux-ag5e-premium-065a/
+   - https://altera-fpga.github.io/latest/embedded-designs/agilex-5/e-series/premium-065a/cca-example/ug-cca-example-freeRTOS-ag5e-premium-065a/
 ## Software projects
 
 | Project | Description |
@@ -69,67 +73,44 @@ On-chip memory in the fabric is used for msgDMA descriptor storage and serves as
 
 ## Cache Coherent Accelerator (CCA) Core
 
-The CCA core (`src/cca_accel_core.sv`) implements a pipelined read/modify/write engine that fetches data from HPS DRAM, processes it in the FPGA fabric, and writes results back over the F2H coherent AXI bridge. A custom CSR block (`src/cca_accel_csr.sv`) exposes control and status registers for software configuration and step-by-step execution tracking.
+The CCA core (`src/accel_core.sv`) implements a pipelined read/modify/write engine that fetches data from HPS DRAM, processes it in the FPGA fabric, and writes results back over the F2H coherent AXI bridge. A custom CSR block (`src/accel_csr.sv`) exposes control and status registers for software configuration and step-by-step execution tracking.
 
+# Hardware build
 
-## Hardware build
+From **this design directory**, compile the design with Quartus on `PATH`:
 
-**Prerequisites**
-- Altera Quartus Prime 26.3
-- Python 3.11.5 (only required when using command line to build)
-
-### Using Quartus GUI
-1. Launch Quartus Prime 26.3.
-2. Open the design project. E.g `top.qpf`.
-3. Click the play button to compile the design.
-4. The compiled sof can be found in `output_files/` folder of the project path.
-
-### Using Command Line
-1. Build the design sof
 ```bash
-make cache_coh_accel-build
+make build
 ```
-After build, the bitstream (sof) can be found in `output_files/` folder.
-
-2. Use the following command to generate the core.rbf (optional)
-```bash
-make cache_coh_accel-install-core-rbf
-```
-The generated core.rbf can be found in `install/binaries/` folder.
 
 ## Simulation
 
-Follow the steps below to simulate the design using the testbench located in the design sim folder:
+A testbench is provided in the `sim/` folder.
 
-1. Ensure Quartus tools are on `PATH`:
-```bash
-export QUARTUS_ROOTDIR=/path/to/intelFPGA_pro/26.3/quartus
-export PATH="$QUARTUS_ROOTDIR/bin:$QUARTUS_ROOTDIR/../qsys/bin:$PATH"
-quartus_sh -v
-```
+1. **Prepare simulation fileset and scripts** — From this design directory, run:
 
-2. Prepare simulation scripts.
-   In the current project directory, run the following command to generate the necessary simulation scripts from Quartus:
 ```bash
 make prep
 ```
-This runs `quartus_ipgenerate` and `ip-setup-simulation` to generate the `sim_setup_cache_coh_accel` directory with correct file lists.
 
-3. Run the Simulation.
-   Navigate to the sim directory:
-```bash
-cd sim
-```
-   Depending on your simulator, execute the appropriate shell script to start the simulation. For example:
-   For VCS (3-step) simulator,
+This prepares the simulation fileset and scripts required by the testbench.
+
+2. **Run the simulation** — From the `sim/` directory, run the script for your simulator:
+
+For VCS (3-step) simulator,
+
 ```bash
 ./runvcs.sh
 ```
-   For QuestaSim and Questa FE simulator,
+
+For QuestaSim and Questa FE simulator,
+
 ```bash
 ./runquesta.sh
 ```
-   For Xcelium simulator,
+
+For Xcelium simulator,
+
 ```bash
 ./runxcelium.sh
 ```
@@ -137,7 +118,7 @@ cd sim
 # Yocto Build Setup Guide
 1. Refer to [Yocto Linux Build Instructions](software/yocto_linux/README.md#yocto-build) file and follow the steps to build Yocto.
 
-After build, the binaries can be found in the `software/yocto_linux_sd` or `software/yocto_linux_qspi` folder.
+After build, the binaries can be found in the `software/yocto_linux` folder.
 
 # HPS Debug Program
 Refer to the [README](software/hps_debug/README.md) file and follow the steps to build the HPS content wipe program.

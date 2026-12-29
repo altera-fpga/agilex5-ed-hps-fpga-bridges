@@ -103,9 +103,13 @@ module cache_coh_accel (
     // External FPGA Reset
     input  wire        fpga_reset_n
 );
-    // Clock and Reset from cache_coh_top (100MHz system clock)
-    wire system_clk;
-    wire system_reset_n;
+    // Clocks and Resets from cache_coh_top
+    wire f2h_clk;
+    wire f2h_reset_n;
+    wire lwh2f_clk;
+    wire lwh2f_reset_n;
+    wire clk_100;
+    wire reset_n_100;
 
     // Tie off all fabric to HPS interrupts
     wire [30:0] fpga2hps_interrupts;
@@ -118,7 +122,7 @@ module cache_coh_accel (
     logic h2f_warm_reset_handshake_reset_req_q2;
     logic h2f_warm_reset_handshake_reset_req_q3;
 
-    always_ff @(posedge system_clk) begin
+    always_ff @(posedge clk_100) begin
         h2f_warm_reset_handshake_reset_req_q1 <= h2f_warm_reset_handshake_reset_req;
         h2f_warm_reset_handshake_reset_req_q2 <= h2f_warm_reset_handshake_reset_req_q1;
         h2f_warm_reset_handshake_reset_req_q3 <= h2f_warm_reset_handshake_reset_req_q2;
@@ -142,9 +146,13 @@ module cache_coh_accel (
         // External FPGA reset
         .fpga_reset_n_reset_n(fpga_reset_n),
         //
-        // System clock and reset outputs
-        .system_clk_clk_clk(system_clk),
-        .system_reset_n_reset_n(system_reset_n),
+        // // Clocks and resets outputs
+        .f2h_clk_clk(f2h_clk),
+        .f2h_rst_reset_n(f2h_reset_n),
+        .lwh2f_clk_clk(lwh2f_clk),
+        .lwh2f_rst_reset_n(lwh2f_reset_n),
+        .clk_100_clk(clk_100),
+        .rst_100_reset_n(reset_n_100),
         //HPS
         // HPS Clock
         .hps_io_hps_osc_clk(hps_osc_clk),  // 1'b0 for the PDK board

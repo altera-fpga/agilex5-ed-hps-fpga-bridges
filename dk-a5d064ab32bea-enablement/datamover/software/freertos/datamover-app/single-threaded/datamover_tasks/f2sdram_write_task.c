@@ -16,7 +16,7 @@
 #include "fabric_dmac.h"
 
 #define ELEMENT_SIZE sizeof(uint64_t)
-#define BLOCK_SIZE (OCM_SIZE / ELEMENT_SIZE)
+#define BLOCK_SIZE (F2X_OCM_SIZE / ELEMENT_SIZE)
 
 // DMA transaction done semaphore
 osal_semaphore_def_t f2sdram_write_done_sem_mem;
@@ -28,18 +28,18 @@ void f2sdram_write_task(uint32_t transaction_seconds)
     /* Prepare data buffers */
     //////////////////////////
 
-    volatile uint64_t *sdram_buf = aligned_alloc(4096, NUM_BLOCKS * BLOCK_SIZE * ELEMENT_SIZE);
+    volatile uint64_t *sdram_buf = aligned_alloc(4096, F2X_NUM_BLOCKS * BLOCK_SIZE * ELEMENT_SIZE);
     if (sdram_buf == NULL) {
         ERROR("Allocating SDRAM buffer failed");
         vTaskDelay(pdMS_TO_TICKS(5));
         return;
     }
 
-    for (size_t i = 0; i < NUM_BLOCKS * BLOCK_SIZE; i++) {
+    for (size_t i = 0; i < F2X_NUM_BLOCKS * BLOCK_SIZE; i++) {
         sdram_buf[i] = (uint64_t)(0x0);
     }
 
-    cache_flush((void *)sdram_buf, NUM_BLOCKS * BLOCK_SIZE * ELEMENT_SIZE);
+    cache_flush((void *)sdram_buf, F2X_NUM_BLOCKS * BLOCK_SIZE * ELEMENT_SIZE);
     // Ensure all memory operations completed before proceeding
     __asm__ volatile("dsb sy" ::: "memory");
 
@@ -50,17 +50,17 @@ void f2sdram_write_task(uint32_t transaction_seconds)
     volatile msgdma_descriptor_t *write_descriptors =
         (msgdma_descriptor_t *)(uintptr_t)(F2SDRAM_DMAC_WRITE_DESCRIPTOR_OCM_ADDR);
 
-    for (size_t i = 0; i < NUM_BLOCKS + 1; i++) {
+    for (size_t i = 0; i < F2X_NUM_BLOCKS + 1; i++) {
         write_descriptors[i].src_addr = (uint32_t)(uintptr_t)(OCM_D_ADDR);
         write_descriptors[i].dest_addr = (uint32_t)(uintptr_t)(&sdram_buf[i * BLOCK_SIZE]);
         write_descriptors[i].length = BLOCK_SIZE * ELEMENT_SIZE;
         write_descriptors[i].next_desc_ptr = (uint32_t)(uintptr_t)(&write_descriptors[i + 1]);
         write_descriptors[i].control = DESC_CTRL_OWNED_BY_HARDWARE_MSK | DESC_CTRL_EARLY_DONE_ENABLE_MSK;
-        if (i == NUM_BLOCKS - 1) {
+        if (i == F2X_NUM_BLOCKS - 1) {
             write_descriptors[i].control = DESC_CTRL_OWNED_BY_HARDWARE_MSK | DESC_CTRL_IRQ_ENABLE_MSK |
                                            DESC_CTRL_WAIT_FOR_WRITE_RESP_MSK;
         }
-        if (i == NUM_BLOCKS) {
+        if (i == F2X_NUM_BLOCKS) {
             write_descriptors[i].src_addr = 0;
             write_descriptors[i].dest_addr = 0;
             write_descriptors[i].length = 0;
@@ -148,7 +148,7 @@ void f2sdram_write_task(uint32_t transaction_seconds)
 
     // Calculate and print transfer statistics for write operation
     elapsed_time = (double)(transfer_end - transfer_start) / (double)counter_freq;
-    total_data_transferred = (NUM_BLOCKS * BLOCK_SIZE * ELEMENT_SIZE) * num_iterations / ONE_MIL_BYTES;
+    total_data_transferred = (F2X_NUM_BLOCKS * BLOCK_SIZE * ELEMENT_SIZE) * num_iterations / ONE_MIL_BYTES;
     PRINT(
         "Total data transferred in a %u-second F2SDRAM write operation: %lu MB -- Average transfer bandwidth is: %f MB/s",
         transaction_seconds, total_data_transferred, (total_data_transferred / elapsed_time));

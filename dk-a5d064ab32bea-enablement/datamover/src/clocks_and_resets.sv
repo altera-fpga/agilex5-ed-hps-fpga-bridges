@@ -42,15 +42,15 @@ module clocks_and_resets (
 );
 
     // Clock and Reset
-    wire pll_clk_h2f;
     wire pll_clk_lwh2f;
     wire pll_clk_usbpr;
+    wire pll_clk_h2f;
     wire pll_clk_f2h;
     wire pll_clk_f2sdram;
     wire system_reset;
-    assign h2f_clock = pll_clk_h2f;
     assign lwh2f_clock = pll_clk_lwh2f;
     assign usbpr_clock = pll_clk_usbpr;
+    assign h2f_clock = pll_clk_h2f;
     assign f2h_clock = pll_clk_f2h;
     assign f2sdram_clock = pll_clk_f2sdram;
 

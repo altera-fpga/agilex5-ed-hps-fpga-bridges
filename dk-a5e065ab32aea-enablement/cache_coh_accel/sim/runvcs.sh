@@ -49,10 +49,10 @@ fi
 # (These are all the files required for simulation other than the files
 # compiled by the IP script)
 #
-vlogan -sverilog $DESIGN_ROOT_DIR/src/cca_accel_core.sv
+vlogan -sverilog $DESIGN_ROOT_DIR/src/accel_core.sv
 vlogan -sverilog $DESIGN_ROOT_DIR/src/clocks_and_resets.sv
-vlogan -sverilog $DESIGN_ROOT_DIR/src/cca_accel_csr.sv
-vlogan -sverilog $DESIGN_ROOT_DIR/src/cca_accel_top.sv
+vlogan -sverilog $DESIGN_ROOT_DIR/src/accel_csr.sv
+vlogan -sverilog $DESIGN_ROOT_DIR/src/accel_top.sv
 vlogan -sverilog $DESIGN_ROOT_DIR/cache_coh_accel.sv
 vlogan -sverilog $DESIGN_ROOT_DIR/sim/hps_h2f_pkg.sv
 vlogan -sverilog $DESIGN_ROOT_DIR/sim/hps_h2f_lw_pkg.sv

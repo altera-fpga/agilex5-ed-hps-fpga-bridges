@@ -75,6 +75,7 @@ ALL_TARGET_ALL_NAMES =
 
 ALL_SW_TARGET_STEM_NAMES =
 ALL_SW_BUILD_TARGETS =
+ALL_SW_CLEAN_TARGETS =
 ALL_SW_INSTALL_TARGETS =
 
 # Define function to create targets
@@ -118,12 +119,6 @@ $(strip $(1))-%-validate-readme-metadata :
 $(strip $(1))-%-build :
 	$(MAKE) --no-print-directory -C $(strip $(2)) $$*-build
 
-$(strip $(1))-%-build-sw :
-	$(MAKE) --no-print-directory -C $(strip $(2)) $$*-build-sw
-
-$(strip $(1))-%-install-sw :
-	$(MAKE) --no-print-directory -C $(strip $(2)) $$*-install-sw INSTALL_ROOT_DESIGNS=$(INSTALL_ROOT)/$(strip $(4))/designs INSTALL_ROOT_BINARIES=$(INSTALL_ROOT)/$(strip $(4))/binaries/$(strip $(1)) INSTALL_ROOT_ARTIFACTS=$(INSTALL_ROOT)/artifacts/$(strip $(1))
-
 $(strip $(1))-%-test :
 	$(MAKE) --no-print-directory -C $(strip $(2)) $$*-test
 
@@ -132,9 +127,6 @@ $(strip $(1))-%-install :
 
 $(strip $(1))-%-clean :
 	$(MAKE) --no-print-directory -C $(strip $(2)) $$*-clean
-
-$(strip $(1))-%-clean-sw :
-	$(MAKE) --no-print-directory -C $(strip $(2)) $$*-clean-sw
 
 $(strip $(1))-%-dev-clean :
 	$(MAKE) --no-print-directory -C $(strip $(2)) $$*-dev-clean
@@ -157,10 +149,14 @@ endef
 define create_sw_targets_on_subdir
 ALL_SW_TARGET_STEM_NAMES += $(addprefix $(strip $(1))-,$(strip $(3)))
 ALL_SW_BUILD_TARGETS += $(addsuffix -build-sw,$(addprefix $(strip $(1))-,$(strip $(3))))
+ALL_SW_CLEAN_TARGETS += $(addsuffix -clean-sw,$(addprefix $(strip $(1))-,$(strip $(3))))
 ALL_SW_INSTALL_TARGETS += $(addsuffix -install-sw,$(addprefix $(strip $(1))-,$(strip $(3))))
 
 $(strip $(1))-%-build-sw :
 	$(MAKE) --no-print-directory -C $(strip $(2)) $$*-build-sw INSTALL_ROOT_DESIGNS=$(INSTALL_ROOT)/$(strip $(4))/designs INSTALL_ROOT_BINARIES=$(INSTALL_ROOT)/$(strip $(4))/binaries/$(strip $(1)) INSTALL_ROOT_ARTIFACTS=$(INSTALL_ROOT)/artifacts/$(strip $(1))
+
+$(strip $(1))-%-clean-sw :
+	$(MAKE) --no-print-directory -C $(strip $(2)) $$*-clean-sw INSTALL_ROOT_DESIGNS=$(INSTALL_ROOT)/$(strip $(4))/designs INSTALL_ROOT_BINARIES=$(INSTALL_ROOT)/$(strip $(4))/binaries/$(strip $(1)) INSTALL_ROOT_ARTIFACTS=$(INSTALL_ROOT)/artifacts/$(strip $(1))
 
 $(strip $(1))-%-install-sw :
 	$(MAKE) --no-print-directory -C $(strip $(2)) $$*-install-sw INSTALL_ROOT_DESIGNS=$(INSTALL_ROOT)/$(strip $(4))/designs INSTALL_ROOT_BINARIES=$(INSTALL_ROOT)/$(strip $(4))/binaries/$(strip $(1)) INSTALL_ROOT_ARTIFACTS=$(INSTALL_ROOT)/artifacts/$(strip $(1))
@@ -179,8 +175,10 @@ endef
 dummy-build-sw:
 
 .PHONY: dummy-install-sw
-install-build-sw:
+dummy-install-sw:
 
+.PHONY: dummy-clean-sw
+dummy-clean-sw:
 
 # Create rules for subdirs
 TARGET_SUBDIR :=
@@ -280,6 +278,9 @@ install: $(ALL_INSTALL_TARGETS)
 .PHONY: install-sw
 install-sw: $(ALL_SW_INSTALL_TARGETS)
 
+.PHONY: clean-sw
+clean-sw: $(ALL_SW_CLEAN_TARGETS)
+
 .PHONY: all
 all: $(ALL_TARGET_ALL_NAMES)
 
@@ -292,7 +293,7 @@ print-env:
 
 .PHONY: print-env-int
 print-env-int:
-	$(info GHRD Build Environment)
+	$(info Build Environment)
 	$(info ----------------)
 	$(info PATH=$(PATH))
 	$(info LD_LIBRARY_PATH=$(LD_LIBRARY_PATH))
@@ -302,7 +303,7 @@ print-env-int:
 
 .PHONY: help
 help:
-	$(info GHRD Build)
+	$(info Build)
 	$(info ----------------)
 	$(info    all         : Run and "all" target on each of the target designs)
 	$(info ----------------)

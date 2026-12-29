@@ -1129,7 +1129,7 @@ was wrong.
 
 ### Root Cause
 
-A one-line RTL difference in `src/cca_accel_core.sv` (line 243):
+A one-line RTL difference in `src/accel_core.sv` (line 243):
 
 **`dk-a5e065ab32aea-enablement` (broken):**
 ```systemverilog
@@ -1149,14 +1149,14 @@ boundaries, producing a 64-byte (16-word) shift in the WRITE output data.
 
 ### Fix
 
-Restore the `~avst_rd_valid_q` term in `src/cca_accel_core.sv`:
+Restore the `~avst_rd_valid_q` term in `src/accel_core.sv`:
 
 ```systemverilog
 avst_rd_ready <= (avst_sink_valid && stage_0_enable && ~avst_rd_valid_q);
 ```
 
 This was identified by comparing the two platform designs side-by-side:
-all other RTL files (`cca_accel_csr.sv`, `cca_accel_top.sv`,
+all other RTL files (`accel_csr.sv`, `accel_top.sv`,
 `fpga2hps_msgdma2axi4.sv`, `cca_hal.h`, `cca_f2h_task.c`) are identical between
 the two platforms. The fix was confirmed in FreeRTOS testing on hardware
 (2026-06-22).
@@ -1183,7 +1183,7 @@ restore full throughput, but it introduced the data shift bug.
 more targeted guard that only stalls at descriptor boundaries (end-of-packet /
 `avst_sink_endofpacket`) rather than every beat. This would restore correctness
 without the 50% throughput penalty. Key signals to review in
-`src/cca_accel_core.sv`:
+`src/accel_core.sv`:
 - `avst_rd_valid_q` (line 96, 237, 245)
 - `stage_0_enable` (line 103, 299)
 - `stage_0_valid` / `stage_0_data` (lines 104-105, 303-306)

@@ -13,7 +13,9 @@
 #include "event_groups.h"
 
 #define NUM_BLOCKS 40
+#define F2X_NUM_BLOCKS 320
 #define OCM_SIZE 524288
+#define F2X_OCM_SIZE 65536
 
 #define TEN_SECONDS 10
 

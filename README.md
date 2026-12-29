@@ -2,7 +2,7 @@
 
 This repository contains Data Movement Hardware Reference Designs for Agilex 5 E-Series System On Chip (SoC) FPGA.
 These designs showcase data transactions among FPGA fabric, Hard Processor System (HPS), and external memory, including benchmarking of fabric/HPS/EMIF data paths.
-Refer to the [Data Mover User Guide](https://altera-fpga.github.io/latest/embedded-designs/agilex-5/e-series/premium-065a/data-mover/ug-data-mover-agx5e-premium-065a/) and the [Cache Coherent Accelerator Guide](https://altera-fpga.github.io/latest/embedded-designs/agilex-5/e-series/premium/gsrd/ug-gsrd-agx5e-premium/) for more information.
+Refer to the [Data Mover User Guide](https://altera-fpga.github.io/latest/embedded-designs/agilex-5/e-series/premium-065a/data-mover/ug-data-mover-agx5e-premium-065a/) and the [Cache Coherent Accelerator Guide](https://altera-fpga.github.io/latest/embedded-designs/agilex-5/e-series/premium-065a/cca-example/ug-cca-example-linux-ag5e-premium-065a/) for more information.
 
 The [designs](#designs) are stored in individual folders. Each design can be opened, modified and compiled by using Quartus Prime software.
 Repository releases are tagged for each version of Quartus Prime Software. It is recommended to use the release for your version of Quartus Prime.
@@ -25,11 +25,11 @@ This is only applicable if the feature is enabled.
 - Cache Coherent Accelerator: fabric accelerator over cache-coherent F2H
 
 ## Dependency
-* Altera Quartus Prime 26.3
+* Altera Quartus Prime 26.3.1
 * Supported Altera Development Kit
   - Agilex 5 FPGA E-Series 065A Premium Development Kit DK-A5E065AB32AEA
   ![Agilex 5 E-Series Premium Development Kit](images/agilex5-premium-devkit-es.png)
-  - Agilex 5 FPGA D-Series 064B Premium Development Kit DK-A5D064AB32BEA
+  - Agilex 5 FPGA D-Series 064A Premium Development Kit DK-A5D064AB32BEA
 
 ## Tested platform for the hardware build flow
 * SUSE Linux Enterprise Server 15 SP4
@@ -38,13 +38,13 @@ This is only applicable if the feature is enabled.
 
 Several tools are required to be in the path.
 
-* Altera Quartus Prime 26.3
+* Altera Quartus Prime 26.3.1
 * Python 3.11.5 (only required when using command line to build)
 
 ### Example Setup for Altera Quartus Prime tools
 This is recommended, when using command line to build.
 ```bash
-export QUARTUS_ROOTDIR=~/alteraFPGA_pro/26.3/quartus
+export QUARTUS_ROOTDIR=~/alteraFPGA_pro/26.3.1/quartus
 ```
 Note: Adapt the path above to where Quartus Prime is installed.
 
@@ -84,7 +84,7 @@ Search here to find which platform folder hosts a design (for example `datamover
 functional detail; use the platform index link for devkit context and the design list on that
 platform.
 
-### Agilex 5 FPGA D-Series 064B Premium Development Kit DK-A5D064AB32BEA
+### Agilex 5 FPGA D-Series 064A Premium Development Kit DK-A5D064AB32BEA
 
 Platform index: [dk-a5d064ab32bea-enablement](dk-a5d064ab32bea-enablement/README.md)
 

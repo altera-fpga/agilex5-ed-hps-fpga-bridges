@@ -8,22 +8,26 @@ repos:
   bitbake:
     url: https://github.com/openembedded/bitbake.git
     branch: "2.18"
+    commit: 6e260eb6ab1631607ea414d9ff8ede1155faa5d9
     layers:
       .: disabled
   openembedded-core:
     url: https://github.com/openembedded/openembedded-core.git
     branch: wrynose
+    commit: 1dc4b90903b014a610c753ce0cc65b343a17796b
     layers:
       meta:
   meta-yocto:
     url: https://git.yoctoproject.org/meta-yocto
     branch: wrynose
+    commit: e941c69844c28fc40c4f149251f7281207525abe
     layers:
       meta-poky:
       meta-yocto-bsp:
   meta-openembedded:
     url: https://github.com/openembedded/meta-openembedded
     branch: wrynose
+    commit: e720cf76b3437f106682805e21e9dfcd0558d6ea
     layers:
       meta-oe:
       meta-python:
@@ -31,9 +35,10 @@ repos:
   meta-clang:
     url: https://github.com/kraj/meta-clang.git
     branch: wrynose
+    commit: ef0d22f21910a0c30c967eeb17d8f209806e2d81
   meta-altera-fpga:
     url: https://github.com/altera-fpga/meta-altera-fpga.git
-    tag: QPDS26.3_REL_BASELINE_PR
+    tag: QPDS26.3.1_REL_BASELINE_PR
     layers:
       meta-altera-bsp:
       meta-altera-platform:
